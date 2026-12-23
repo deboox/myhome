@@ -4,14 +4,14 @@
 #   1) 이 파일을 각 앱 레포(deboox · supabot · myhome · rayev-monitor)의
 #      `.github/workflows/sync-docs-to-wiki.yml` 로 복사한다.
 #   2) 레포 Settings → Secrets and variables → Actions 에 아래 3종을 등록한다.
-#        WIKI_PAT              : antny-bot/wiki 에 push 할 수 있는 fine-grained PAT (Contents: RW)
+#        WIKI_PAT              : deboox/wiki 에 push 할 수 있는 fine-grained PAT (Contents: RW)
 #        WIKI_SYNC_API_KEY     : wiki 의 `sync`(또는 admin) 스코프 앱 키 (`wk_live_...`)
 #        WIKI_CF_CLIENT_ID     : Cloudflare Access 서비스 토큰 ID
 #        WIKI_CF_CLIENT_SECRET : Cloudflare Access 서비스 토큰 secret
 #      ※ 서비스 토큰·앱 키는 둘 다 필요하다(wiki.deboox.com 은 Access 전면 잠금 + 앱 Bearer 이중 게이트).
 #
 # 동작
-#   docs/** 변경 → antny-bot/wiki 의 `sources/{repo}/docs/` 로 미러(archived/·assets/ 제외)
+#   docs/** 변경 → deboox/wiki 의 `sources/{repo}/docs/` 로 미러(archived/·assets/ 제외)
 #   → 커밋·push → `POST https://wiki.deboox.com/api/sync` 로 그래프 재색인
 #
 # 주의
@@ -46,7 +46,7 @@ jobs:
       - name: Checkout wiki hub
         uses: actions/checkout@v4
         with:
-          repository: antny-bot/wiki
+          repository: deboox/wiki
           token: ${{ secrets.WIKI_PAT }}
           path: wiki-hub
 
