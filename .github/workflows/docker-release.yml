@@ -3,6 +3,14 @@ name: Docker Image Build & Push to GHCR
 on:
   release:
     types: [published]
+  # 수동 실행: 새 릴리스 없이 GHCR 이미지를 다시 올려야 할 때(예: 조직 이전 후 첫 패키지 생성).
+  # ref 입력에 태그/브랜치를 주면 그 커밋을 빌드한다(미입력 시 실행한 ref).
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: '빌드 대상 Git ref (미입력 시 실행 ref)'
+        required: false
+        type: string
 
 jobs:
   build-and-push:
@@ -14,6 +22,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.ref }}
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v3
