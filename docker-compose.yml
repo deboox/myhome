@@ -4,7 +4,7 @@ services:
   myhome:
     container_name: myhome
     # GitHub Container Registry(GHCR)에 푸시된 이미지를 지정합니다. 
-    image: ghcr.io/antny-bot/myhome:latest
+    image: ghcr.io/deboox/myhome:latest
     restart: unless-stopped
     ports:
       - "${PORT:-4174}:4174"
