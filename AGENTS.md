@@ -26,7 +26,7 @@
 4. **제약 및 컨텍스트 준수 (Respect constraints)**: 정의된 규칙·시스템 가이드 범위 내 안전 수정.
 
 ## 지식 조회 및 문서 관리 (Wiki & Docs Rule)
-1. **위키 우선 조회 (Wiki Consultation)**: 시스템 아키텍처, 국토부/부동산원 API 규격, 캐시 정책, 타 프로젝트 연동 규격, 과거 의사결정 이력 확인 시 코드 탐색 전 반드시 통합 허브 `wiki.deboox.com`(`antny-bot/wiki`, REST·MCP)에서 이 프로젝트(`myhome`)의 결정(`Decision`)·스펙(`Doc`)을 먼저 조회한다. 전체 마크다운 무작정 열람 금지, 관련 결과만 확인.
+1. **위키 우선 조회 (Wiki Consultation)**: 시스템 아키텍처, 국토부/부동산원 API 규격, 캐시 정책, 타 프로젝트 연동 규격, 과거 의사결정 이력 확인 시 코드 탐색 전 반드시 통합 허브 `wiki.deboox.com`(`deboox/wiki`, REST·MCP)에서 이 프로젝트(`myhome`)의 결정(`Decision`)·스펙(`Doc`)을 먼저 조회한다. 전체 마크다운 무작정 열람 금지, 관련 결과만 확인.
    - `GET https://wiki.deboox.com/api/query?project=myhome&q=<키워드>` (또는 MCP `query_memory`)
    - 구 `antny-bot/llm-wiki`는 통합 허브로 대체됨 — llm-wiki 조회·기록 금지.
    - **환경변수 주입 환경(Antigravity 클라우드 등)**: 아래 변수와 헤더로 `wiki.deboox.com` API를 호출한다. 시크릿 원문은 절대 커밋하지 않는다(환경변수·로컬 설정만).
