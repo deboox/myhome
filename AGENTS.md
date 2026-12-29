@@ -1,5 +1,25 @@
 # myhome — Agent 진입점
 
+## 🖥️ 작업 환경 — MiniPC + `git worktree` (필수)
+- **위치**: 개발·테스트·빌드는 MiniPC(`antony-minipc`)의 `/home/antony/projects/myhome`에서 한다(클라우드·노트북 아님).
+- **본체 직접 수정 금지**: `/home/antony/projects/myhome`(main 체크아웃)에서 바로 커밋하지 않는다. 본체에 로컬 변경이 남아 있으면 손대지 않는다.
+- **작업 단위**: `origin/main` 기준 임시 worktree를 만들어 브랜치를 파고, 수정·테스트·빌드는 전부 그 안에서 한다. 완료하면 `main` 머지 후 worktree·브랜치를 지운다.
+- **오래 걸리는 작업**: `/tmp` 대신 `/home/antony/projects/myhome-<slug>`에 worktree를 두고, 끝나면 같은 절차로 정리한다.
+- **지침 파일 단일화**: 에이전트 지침은 이 `AGENTS.md` 하나만 둔다. `CLAUDE.md`·`GEMINI.md` 같은 별도 진입점 파일을 새로 만들지 않는다(2026-12-29 통일).
+
+```bash
+# 1) 작업 시작 — origin/main 기준 worktree + 브랜치
+cd /home/antony/projects/myhome && git fetch origin main
+git worktree add -b <type>/<slug> /tmp/wt-myhome-<slug> origin/main
+cd /tmp/wt-myhome-<slug>          # 수정·테스트·빌드는 전부 여기서
+
+# 2) 완료 — PR → CI green → 머지 → worktree·브랜치 정리 → 본체 최신화
+gh pr create --fill && gh pr merge <PR> --merge --delete-branch
+cd /home/antony/projects/myhome
+git worktree remove /tmp/wt-myhome-<slug> && git branch -D <type>/<slug>
+git pull --ff-only                # 본체가 clean·main일 때만
+```
+
 ## 필수 규칙
 - **대화**: 한국어 진행.
 - **모호 요청**: 임의 해석 금지, 확인 필수.
