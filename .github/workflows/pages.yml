@@ -1,12 +1,80 @@
 name: Deploy Pages
 
+# 조건부 테스트 정책 (2026-12-31, 전 프로젝트 동일):
+#   패치 릴리스(x.y.Z, Z>0)는 테스트 skip, 빌드만.
+#   마이너(x.Y.0)·메이저(x.0.0)는 테스트 실행 후 빌드/배포.
+#   버전 판정 불가(브랜치 수동 실행·프리릴리스 등) 시 안전측 기본값으로 테스트 실행.
 on:
   release:
     types: [published]
   workflow_dispatch:
 
 jobs:
+  classify:
+    name: Classify release version
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      run_tests: ${{ steps.classify.outputs.run_tests }}
+      version: ${{ steps.classify.outputs.version }}
+    steps:
+      - name: Determine whether to run tests
+        id: classify
+        env:
+          RELEASE_REF: ${{ github.event.release.tag_name || github.ref_name }}
+        run: |
+          version="${RELEASE_REF#refs/tags/}"
+          run_tests=true
+          reason="판정 불가 또는 마이너/메이저 — 안전측 기본값으로 테스트 실행"
+          if [[ "$version" =~ ^v?[0-9]+\.[0-9]+\.([0-9]+)$ ]]; then
+            if [ "${BASH_REMATCH[1]}" != "0" ]; then
+              run_tests=false
+              reason="패치 릴리스(x.y.Z, Z>0) — 테스트 skip, 빌드만"
+            else
+              reason="마이너/메이저 릴리스(x.Y.0 / x.0.0) — 테스트 실행 후 빌드"
+            fi
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "run_tests=$run_tests" >> "$GITHUB_OUTPUT"
+          echo "버전: $version / run_tests=$run_tests / $reason" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  test:
+    name: Test (minor/major only)
+    needs: classify
+    if: needs.classify.outputs.run_tests == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build packages
+        run: npm run build
+
+      - name: Typecheck dashboard
+        run: npm run typecheck --workspace=packages/dashboard
+
+      - name: Verify i18n dictionary sync
+        run: npm run check:i18n
+
+      - name: Run all tests
+        run: npm test
+
   deploy:
+    needs: [classify, test]
+    # 패치 릴리스에서는 test 잡이 skipped 상태로 끝나므로, success/skipped 모두 배포를 허용한다.
+    if: ${{ !cancelled() && needs.classify.result == 'success' && (needs.test.result == 'success' || needs.test.result == 'skipped') }}
     runs-on: ubuntu-latest
     permissions:
       contents: read

@@ -18,6 +18,14 @@
 | CI/CD | GitHub Actions (Release 트리거 GHCR 빌드/푸시, 10개 버전 유지) |
 | 패키지 관리 | npm workspaces (모노레포) |
 
+## 릴리스 테스트 정책 (2026-12-31, 전 프로젝트 동일)
+
+- 패치 릴리스(`x.y.Z`, Z>0): GitHub 백엔드·프론트 테스트 skip, 빌드/배포만 (`docker-release.yml`·`pages.yml`의 `test` 잡 skipped).
+- 마이너(`x.Y.0`)·메이저(`x.0.0`): 테스트(`npm test` + 빌드·타입체크·i18n 동기화 검사, `ci.yml`과 동일 구성) 실행 후 빌드/배포. 테스트 실패 시 빌드/배포 차단.
+- 판정 지점: 각 릴리스 워크플로의 `classify` 잡이 릴리스 태그(`github.event.release.tag_name`, 수동 실행 시 입력 ref/실행 ref)를 파싱한다.
+- 판정 불가(브랜치 수동 실행·프리릴리스 등) 시 안전측 기본값으로 테스트를 실행한다.
+- `ci.yml`(push main)은 정책과 무관하게 기존대로 항상 테스트를 실행한다.
+
 ## 디렉토리 구조
 
 ```
