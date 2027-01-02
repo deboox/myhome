@@ -59,3 +59,12 @@ git pull --ff-only                # 본체가 clean·main일 때만
    - `POST https://wiki.deboox.com/api/decisions` (또는 MCP `add_decision`): `project`·`topic`·`summary`·`rationale` 필수, 앞선 결정을 뒤집으면 `supersedes` 지정. API 키는 커밋 금지(환경변수·로컬 설정).
 3. **세부 명세 원본 참조**: OpenAPI 명세, 지역코드 매핑, DB 스키마 등 특정 모듈의 상세 구현 명세가 필요한 경우 `docs/` 디렉터리 내 해당 원본 문서를 참고한다.
 4. **문서 동기화 의무 (Documentation Sync)**: API 스펙, DB 스키마, 캐시 정책, 수집 스케줄러 등 외부 인터페이스 및 구조 변경 시 작업 완료 후 반드시 `docs/` 내 관련 문서를 최신화한다. (코드 라인 단위 세부사항 지양, 아키텍처·데이터 흐름·스펙·배경 위주 간결 갱신)
+
+## 🗺️ 코드 구조 지도 (Graphify)
+- **역할 구분**: Graphify는 코드 구조 지도(호출 관계·영향 범위·모듈 경계), wiki(`wiki.deboox.com`)는 결정·이력이다. 서로 대체하지 않고 병행한다.
+- **설치**: `uv tool install graphifyy` (PyPI 패키지명은 `graphifyy`, 명령은 `graphify`). MiniPC에는 설치돼 있다.
+- **생성**: `graphify extract . --code-only` — 로컬 AST만 사용해 LLM/API 키가 필요 없고, 문서 의미추출은 제외한다.
+- **질의**: `graphify query "..."`, `graphify explain "X"`, `graphify path "A" "B"`, `graphify affected "X"`, `graphify def|callers|callees|importers|outline ...`
+- **갱신**: 코드가 바뀌면 `graphify update .`로 갱신한다. `graphify-out/`은 커밋 해시·캐시를 포함한 생성물이라 커밋하지 않는다(`.gitignore` 등록). 필요할 때 재생성한다.
+- **언제 쓰나**: 호출 관계·영향 범위·구조 파악이 필요하면 코드 전체를 읽기 전에 먼저 Graphify에 질의한다. 의도·규칙·과거 결정은 이 `AGENTS.md`와 `docs/`, wiki를 본다.
+- **wiki 연결**: wiki 결정의 `affects`는 프로젝트 상대 경로로 적고, 이는 Graphify 노드의 `source_file`과 같은 기준이다. wiki 그래프의 File 노드를 경유해 결정 → 파일 → 코드 구조로 추적한다.
