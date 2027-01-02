@@ -32,3 +32,16 @@ test(".env 비어 있지 않은 값 우선, 빈 값·볼트 키는 fallback 유�
   assert.ok(applied.includes("EXAMPLE_TOKEN"));
   assert.ok(!applied.includes("GOOGLE_CLIENT_SECRET"));
 });
+
+test("Cloudflare 용도별 키 우선, 비어 있는 용도만 공통 키 fallback", () => {
+  const dir = mkdtempSync(join(tmpdir(), "myhome-env-"));
+  const envPath = join(dir, ".env");
+  writeFileSync(
+    envPath,
+    ["CLOUDFLARE_PAGES_API_TOKEN=pages-only", "CLOUDFLARE_API_TOKEN=generic-fallback"].join("\n")
+  );
+  const target: Record<string, string | undefined> = {};
+  loadEnvFilePriority(envPath, target);
+  assert.equal(target.CLOUDFLARE_PAGES_API_TOKEN, "pages-only");
+  assert.equal(target.CLOUDFLARE_DNS_API_TOKEN, "generic-fallback");
+});

@@ -87,11 +87,26 @@ export function loadEnvFilePriority(
   if (!values.has("WIKI_API_TOKEN") && values.has("WIKI_SYNC_API_KEY")) {
     values.set("WIKI_API_TOKEN", values.get("WIKI_SYNC_API_KEY")!);
   }
+  // Cloudflare 용도별 키 우선, 비어 있으면 공통 fallback 키를 쓴다.
+  for (const purposeKey of ["CLOUDFLARE_DNS_API_TOKEN", "CLOUDFLARE_PAGES_API_TOKEN"]) {
+    if (!values.has(purposeKey) && values.has("CLOUDFLARE_API_TOKEN")) {
+      values.set(purposeKey, values.get("CLOUDFLARE_API_TOKEN")!);
+    }
+  }
   const applied: string[] = [];
   for (const [key, value] of values) {
     if (VAULT_ENV_KEYS.has(key)) continue;
     target[key] = value;
     applied.push(key);
+  }
+  const genericCf = target.CLOUDFLARE_API_TOKEN;
+  if (genericCf) {
+    for (const purposeKey of ["CLOUDFLARE_DNS_API_TOKEN", "CLOUDFLARE_PAGES_API_TOKEN"]) {
+      if (!target[purposeKey]) {
+        target[purposeKey] = genericCf;
+        if (!applied.includes(purposeKey)) applied.push(purposeKey);
+      }
+    }
   }
   return applied;
 }
