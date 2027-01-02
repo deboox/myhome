@@ -1,7 +1,9 @@
 node_modules/
 dist/
 .env
-.env.server
+.env.*
+!.env.example
+!.env.sample
 data/app-state.json
 tmp/
 *.tsbuildinfo
