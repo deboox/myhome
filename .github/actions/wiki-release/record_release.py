@@ -17,6 +17,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -24,6 +25,21 @@ import urllib.request
 DEFAULT_MCP_URL = "https://wiki.deboox.com/mcp"
 SUMMARY_MAX = 240          # add_decision summary 권장 상한
 RATIONALE_MAX = 600        # add_decision rationale 권장 상한
+
+# Watchtower 컨테이너 교체 중 wiki MCP가 502를 내는 구간이 있다(v0.4.0 릴리스에서
+# 자동 기록이 그 타이밍에 걸려 실패). 일시 오류는 새 세션으로 재시도한다.
+# 재시도마다 중복 조회를 먼저 하므로, 앞 시도가 서버에 닿아 기록까지 됐어도
+# 중복 기록이 생기지 않는다. 총 대기 약 165초.
+RETRY_DELAYS = (10, 20, 30, 45, 60)
+TRANSIENT_HTTP_CODES = (429, 502, 503, 504)
+
+
+def is_transient_error(error: object) -> bool:
+    """재시도할 가치가 있는 일시 오류인지 판정한다 (5xx/429/연결 실패)."""
+    message = str(error)
+    if "MCP 요청 실패" in message:
+        return True
+    return any(f"MCP HTTP {code}" in message for code in TRANSIENT_HTTP_CODES)
 
 # 라이브 wiki는 affects를 wiki 레포 트리 기준으로 검증한다(프로젝트 레포 상대경로 허용
 # 완화는 wiki PR #80, 미릴리스). 그래서 기본 affects는 wiki 레포에 실제로 존재하는
@@ -346,43 +362,54 @@ def main() -> int:
     if release_url:
         arguments["evidence"] = [release_url]
 
-    client = McpClient(mcp_url, token)
-    try:
-        client.initialize()
-
-        # 중복 방지: 같은 project+topic 결정이 이미 있으면 건너뛴다 (재실행 멱등).
+    payload = None
+    for attempt in range(len(RETRY_DELAYS) + 1):
+        client = McpClient(mcp_url, token)
         try:
-            is_error, payload = client.call_tool(
-                "query_memory",
-                {
-                    "project": [project],
-                    "topic": [topic],
-                    "layer": "decisions",
-                    "status": "all",
-                    "limit": 10,
-                },
-            )
+            client.initialize()
+
+            # 중복 방지: 같은 project+topic 결정이 이미 있으면 건너뛴다 (재실행 멱등).
+            try:
+                is_error, query_payload = client.call_tool(
+                    "query_memory",
+                    {
+                        "project": [project],
+                        "topic": [topic],
+                        "layer": "decisions",
+                        "status": "all",
+                        "limit": 10,
+                    },
+                )
+                if is_error:
+                    raise RuntimeError(f"query_memory 오류: {str(query_payload)[:300]}")
+                duplicate = find_duplicate(query_payload, project, topic)
+            except RuntimeError as error:
+                if is_transient_error(error):
+                    raise
+                print(f"::warning::중복 조회 실패({error}) — 기록을 계속 시도합니다")
+                duplicate = None
+            if duplicate is not None:
+                print(
+                    f"이미 기록된 릴리스입니다: {duplicate.get('id', '?')} "
+                    f"({project}/{topic}) — 건너뜁니다"
+                )
+                return 0
+
+            is_error, payload = client.call_tool("add_decision", arguments)
             if is_error:
-                raise RuntimeError(f"query_memory 오류: {str(payload)[:300]}")
-            duplicate = find_duplicate(payload, project, topic)
+                raise RuntimeError(f"add_decision 오류: {str(payload)[:500]}")
+            break
         except RuntimeError as error:
-            print(f"::warning::중복 조회 실패({error}) — 기록을 계속 시도합니다")
-            duplicate = None
-        if duplicate is not None:
-            print(
-                f"이미 기록된 릴리스입니다: {duplicate.get('id', '?')} "
-                f"({project}/{topic}) — 건너뜁니다"
-            )
-            return 0
-
-        is_error, payload = client.call_tool("add_decision", arguments)
-    except RuntimeError as error:
-        print(f"::error::wiki 기록 실패: {error}")
-        return 1
-
-    if is_error:
-        print(f"::error::add_decision 오류: {str(payload)[:500]}")
-        return 1
+            if is_transient_error(error) and attempt < len(RETRY_DELAYS):
+                delay = RETRY_DELAYS[attempt]
+                print(
+                    f"::warning::wiki 기록 일시 오류({error}) — "
+                    f"{delay}초 후 재시도합니다 ({attempt + 1}/{len(RETRY_DELAYS)})"
+                )
+                time.sleep(delay)
+                continue
+            print(f"::error::wiki 기록 실패: {error}")
+            return 1
     label = "dry-run 검증 완료(저장 안 함)" if dry_run else "wiki 기록 완료"
     decision_id = ""
     if isinstance(payload, dict):
