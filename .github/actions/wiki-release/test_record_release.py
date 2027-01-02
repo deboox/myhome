@@ -170,5 +170,63 @@ class MainGuardTest(unittest.TestCase):
         self.assertEqual(code, 1)
 
 
+class TransientErrorTest(unittest.TestCase):
+    def test_transient_codes_and_connection_failure(self):
+        for message in (
+            "MCP HTTP 502 (initialize)",
+            "MCP HTTP 503 (tools/call)",
+            "MCP HTTP 504 (tools/call)",
+            "MCP HTTP 429 (tools/call)",
+            "MCP 요청 실패 (initialize): <urlopen error timed out>",
+        ):
+            self.assertTrue(rr.is_transient_error(RuntimeError(message)), message)
+
+    def test_permanent_errors_not_transient(self):
+        for message in (
+            "MCP HTTP 401 (initialize)",
+            "MCP HTTP 422 (tools/call)",
+            "add_decision 오류: project not allowed",
+        ):
+            self.assertFalse(rr.is_transient_error(RuntimeError(message)), message)
+
+
+class MainRetryTest(unittest.TestCase):
+    def test_retries_after_502_then_records(self):
+        failing = mock.Mock()
+        failing.initialize.side_effect = RuntimeError("MCP HTTP 502 (initialize)")
+        succeeding = mock.Mock()
+        succeeding.call_tool.side_effect = [
+            (False, {"results": []}),
+            (False, {"id": "WIKI-060"}),
+        ]
+        env = {
+            "WIKI_RELEASE_PROJECT": "wiki",
+            "WIKI_RELEASE_VERSION": "v0.4.1",
+            "WIKI_RELEASE_TOKEN": "x",
+            "WIKI_RELEASE_NOTES": "notes (#90)",
+        }
+        with mock.patch.dict(os.environ, env, clear=True), \
+            mock.patch.object(rr, "McpClient", side_effect=[failing, succeeding]), \
+            mock.patch.object(rr.time, "sleep") as sleep:
+            self.assertEqual(rr.main(), 0)
+        sleep.assert_called_once_with(rr.RETRY_DELAYS[0])
+
+    def test_gives_up_after_all_retries(self):
+        failing = mock.Mock()
+        failing.initialize.side_effect = RuntimeError("MCP HTTP 502 (initialize)")
+        env = {
+            "WIKI_RELEASE_PROJECT": "wiki",
+            "WIKI_RELEASE_VERSION": "v0.4.1",
+            "WIKI_RELEASE_TOKEN": "x",
+            "WIKI_RELEASE_NOTES": "notes",
+        }
+        with mock.patch.dict(os.environ, env, clear=True), \
+            mock.patch.object(
+                rr, "McpClient", side_effect=[failing] * (len(rr.RETRY_DELAYS) + 1)
+            ), \
+            mock.patch.object(rr.time, "sleep"):
+            self.assertEqual(rr.main(), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
