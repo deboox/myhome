@@ -108,10 +108,7 @@ process.on("SIGINT", () => void shutdown("SIGINT"));
  * 안전한 서버 부트스트랩 시퀀스
  */
 async function bootstrap() {
-  // 1. 필수 환경설정 검증
-  validateRequiredConfig();
-
-  // 2. DB 초기화 (실패 시 즉시 프로세스 종료)
+  // 1. DB 초기화 (실패 시 즉시 프로세스 종료)
   try {
     initDb();
     console.log("💾 SQLite 데이터베이스가 정상적으로 초기화되었습니다.");
@@ -120,13 +117,16 @@ async function bootstrap() {
     process.exit(1);
   }
 
-  // 3. DB 시스템 설정을 process.env에 로드
+  // 2. DB 시스템 설정을 fallback으로 로드 (.env 값이 우선, 빈 값만 DB로 채움)
   try {
     await applySystemConfigToEnv();
     console.log("⚙️  시스템 API 설정이 환경 변수(env)에 정상 반영되었습니다.");
   } catch (err: any) {
     console.warn("⚠️ 시스템 설정 환경변수 반영 중 경고:", err.message);
   }
+
+  // 3. 필수 환경설정 검증 (.env + DB fallback 적용 후)
+  validateRequiredConfig();
 
   // 4. HTTP 서버 바인드 및 리슨
   const yamlPort = findAndLoadYamlPort();

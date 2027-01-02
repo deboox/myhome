@@ -156,18 +156,24 @@ export async function saveSystemConfig(config: SystemConfig): Promise<SystemConf
 }
 
 export async function applySystemConfigToEnv() {
+  // .env 우선순위: 이미 설정된 값(.env/프로세스 환경변수)은 덮지 않고,
+  // DB 시스템 설정은 빈 값/누락 시 fallback으로만 채운다.
+  // (관리자 화면에서 명시 저장하는 saveSystemConfig는 즉시 반영을 유지한다.)
   const config = await getSystemConfig();
-  if (config.telegramBotToken) process.env.TELEGRAM_BOT_TOKEN = config.telegramBotToken;
-  if (config.telegramChatId) process.env.TELEGRAM_CHAT_ID = config.telegramChatId;
-  if (config.kakaoRestApiKey) process.env.KAKAO_REST_API_KEY = config.kakaoRestApiKey;
-  if (config.jusoConfmKey) process.env.JUSO_CONFM_KEY = config.jusoConfmKey;
-  if (config.dataGoKrApiKey) process.env.DATA_GO_KR_API_KEY = config.dataGoKrApiKey;
-  if (config.kakaoJavascriptKey) process.env.KAKAO_JAVASCRIPT_KEY = config.kakaoJavascriptKey;
-  if (config.kakaoNativeAppKey) process.env.KAKAO_NATIVE_APP_KEY = config.kakaoNativeAppKey;
-  if (config.googleClientId) process.env.GOOGLE_CLIENT_ID = config.googleClientId;
-  if (config.googleClientSecret) process.env.GOOGLE_CLIENT_SECRET = config.googleClientSecret;
-  if (config.googleRedirectUri) process.env.GOOGLE_REDIRECT_URI = config.googleRedirectUri;
-  if (config.allowedEmails) process.env.ALLOWED_EMAILS = config.allowedEmails;
-  if (config.adminEmails) process.env.ADMIN_EMAILS = config.adminEmails;
-  if (config.geminiApiKey) process.env.GEMINI_API_KEY = config.geminiApiKey;
+  const fillIfMissing = (key: string, value: string | undefined) => {
+    if (value && !process.env[key]) process.env[key] = value;
+  };
+  fillIfMissing("TELEGRAM_BOT_TOKEN", config.telegramBotToken);
+  fillIfMissing("TELEGRAM_CHAT_ID", config.telegramChatId);
+  fillIfMissing("KAKAO_REST_API_KEY", config.kakaoRestApiKey);
+  fillIfMissing("JUSO_CONFM_KEY", config.jusoConfmKey);
+  fillIfMissing("DATA_GO_KR_API_KEY", config.dataGoKrApiKey);
+  fillIfMissing("KAKAO_JAVASCRIPT_KEY", config.kakaoJavascriptKey);
+  fillIfMissing("KAKAO_NATIVE_APP_KEY", config.kakaoNativeAppKey);
+  fillIfMissing("GOOGLE_CLIENT_ID", config.googleClientId);
+  fillIfMissing("GOOGLE_CLIENT_SECRET", config.googleClientSecret);
+  fillIfMissing("GOOGLE_REDIRECT_URI", config.googleRedirectUri);
+  fillIfMissing("ALLOWED_EMAILS", config.allowedEmails);
+  fillIfMissing("ADMIN_EMAILS", config.adminEmails);
+  fillIfMissing("GEMINI_API_KEY", config.geminiApiKey);
 }
