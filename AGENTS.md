@@ -63,6 +63,7 @@ git pull --ff-only                # 본체가 clean·main일 때만
 ## 🗺️ 코드 구조 지도 (Graphify)
 - **역할 구분**: Graphify는 코드 구조 지도(호출 관계·영향 범위·모듈 경계), wiki(`wiki.deboox.com`)는 결정·이력이다. 서로 대체하지 않고 병행한다.
 - **설치**: `uv tool install graphifyy` (PyPI 패키지명은 `graphifyy`, 명령은 `graphify`). MiniPC에는 설치돼 있다.
+- **업데이트/원본 유지**: 공식 패키지 원본 그대로 사용한다 — 포크·벤더링·로컬 코드 수정 금지(업데이트 추종 목적). 업데이트는 `uv tool upgrade graphifyy`.
 - **생성**: `graphify extract . --code-only` — 로컬 AST만 사용해 LLM/API 키가 필요 없고, 문서 의미추출은 제외한다.
 - **질의**: `graphify query "..."`, `graphify explain "X"`, `graphify path "A" "B"`, `graphify affected "X"`, `graphify def|callers|callees|importers|outline ...`
 - **갱신**: 코드가 바뀌면 `graphify update .`로 갱신한다. `graphify-out/`은 커밋 해시·캐시를 포함한 생성물이라 커밋하지 않는다(`.gitignore` 등록). 필요할 때 재생성한다.
