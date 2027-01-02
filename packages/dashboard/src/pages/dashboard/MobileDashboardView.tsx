@@ -4,7 +4,7 @@ import { AlertCircle, ChevronDown, ChevronUp, Database, LayoutDashboard, Refresh
 import { PageHeader } from "../../components/PageHeader.js";
 import { RecentRuns } from "../../components/RecentRuns.js";
 import { RegionSearchInput } from "../../components/RegionSearchInput.js";
-import { classNames } from "../../lib/format.js";
+import { classNames, formatCount } from "../../lib/format.js";
 import { useLocale } from "../../lib/i18n.js";
 import type { DashboardState, RegionSearchResult } from "../../types.js";
 import { AlertHistorySection } from "./AlertHistorySection.js";
@@ -76,17 +76,17 @@ export function MobileDashboardView({
             <div className="flex w-full items-center gap-1 overflow-hidden whitespace-nowrap text-[11px] font-medium text-neutral select-none md:w-auto">
               <span className="shrink-0">{t.dbStatsRegionShort}</span>
               <span className="font-bold tabular-nums text-strong">
-                {state.dbStats?.regions?.toLocaleString("ko-KR") ?? 0}
+                {formatCount(state.dbStats?.regions)}
               </span>
               <span className="text-assistive/60">·</span>
               <span className="shrink-0">{t.dbStatsComplexShort}</span>
               <span className="font-bold tabular-nums text-strong">
-                {state.dbStats?.complexes?.toLocaleString("ko-KR") ?? 0}
+                {formatCount(state.dbStats?.complexes)}
               </span>
               <span className="text-assistive/60">·</span>
               <span className="shrink-0">{t.dbStatsDealShort}</span>
               <span className="font-bold tabular-nums text-primary">
-                {state.dbStats?.transactions?.toLocaleString("ko-KR") ?? 0}
+                {formatCount(state.dbStats?.transactions)}
               </span>
             </div>
           }
@@ -152,7 +152,7 @@ export function MobileDashboardView({
                 <Database size={12} className="text-primary shrink-0" />
                 <span className="text-[11px]">지역 관리</span>
                 <span className="px-1 rounded-full bg-primary-light text-primary text-[9px] font-black tabular-nums">
-                  {dbRegionsCount}
+                  {formatCount(dbRegionsCount)}
                 </span>
               </button>
             </div>
@@ -188,7 +188,7 @@ export function MobileDashboardView({
                     {t.bottomSheetTitle || "주요 지표 및 활동 이력"}
                   </span>
                   <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary-light text-primary shrink-0 tabular-nums">
-                    {stats.activeRules}개 규칙 활성
+                    {formatCount(stats.activeRules)}개 규칙 활성
                   </span>
                 </div>
                 <div className="flex items-center gap-1 text-assistive text-[11px] shrink-0 ml-2">

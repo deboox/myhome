@@ -1,5 +1,6 @@
 import React from "react";
 import { MapPin } from "lucide-react";
+import { formatCount } from "../../lib/format";
 
 export interface RegionSummaryItem {
   lawdCode: string;
@@ -60,7 +61,7 @@ export function RegionChips({
                   : "bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-400"
               }`}
             >
-              {reg.transactionCount.toLocaleString()}건
+              {formatCount(reg.transactionCount)}건
             </span>
           </button>
         );

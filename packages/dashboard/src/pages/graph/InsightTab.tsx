@@ -26,6 +26,7 @@ import { Button } from "../../components/ui/Button";
 import { SegmentedControl } from "../../components/ui/SegmentedControl";
 import { CardListSkeleton } from "../../components/ui/Skeleton";
 import { useToast } from "../../components/ui/Toast";
+import { formatCount } from "../../lib/format";
 
 const MarkdownComponents = {
   h1: ({ ...props }) => <h1 className="text-base font-bold border-b border-normal pb-1.5 mb-3 mt-5 text-strong" {...props} />,
@@ -285,7 +286,7 @@ export default function InsightTab({ filter, regionName, geminiConfigured }: Ins
             <FileText size={16} className="text-primary" />
             <span>{t.insightAiReportHistory}</span>
             <span className="text-xs font-semibold text-assistive tabular-nums">
-              ({savedInsights.length})
+              ({formatCount(savedInsights.length)})
             </span>
           </h3>
         </div>

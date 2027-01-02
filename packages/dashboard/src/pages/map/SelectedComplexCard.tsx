@@ -3,6 +3,7 @@ import { X, ArrowRight, Bell, Gavel } from "lucide-react";
 import type { RegionMapComplexItem } from "@myhome/shared";
 import { ComplexMetaBadges } from "../../components/common/ComplexMetaBadges";
 import { useLocale } from "../../lib/i18n";
+import { formatCount, formatPrice } from "../../lib/format";
 
 export interface SelectedComplexCardProps {
   complex: RegionMapComplexItem;
@@ -22,7 +23,7 @@ export function SelectedComplexCard({
   onOpenAuction,
   variant = "floating",
 }: SelectedComplexCardProps) {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
 
   return (
     <div
@@ -47,7 +48,7 @@ export function SelectedComplexCard({
             )}
             {complex.auctionCount != null && complex.auctionCount > 0 && (
               <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-warn text-white shadow-xs">
-                {t.auctionCount.replace("{count}", String(complex.auctionCount))}
+                {t.auctionCount.replace("{count}", formatCount(complex.auctionCount))}
               </span>
             )}
           </div>
@@ -79,19 +80,19 @@ export function SelectedComplexCard({
         <div className="flex flex-col">
           <span className="text-[10px] text-assistive">{t.latestDealPrice || "최근 거래"}</span>
           <span className="text-xs font-black text-primary tabular-nums">
-            {complex.latestPriceEok !== null ? `${complex.latestPriceEok}${t.eokUnit}` : "-"}
+            {complex.latestPriceEok !== null ? formatPrice(complex.latestPriceEok, locale) : "-"}
           </span>
         </div>
         <div className="flex flex-col border-x border-normal">
           <span className="text-[10px] text-assistive">{t.avgDealPrice || "평균 가격"}</span>
           <span className="text-xs font-bold text-strong tabular-nums">
-            {complex.avgPriceEok !== null ? `${complex.avgPriceEok}${t.eokUnit}` : "-"}
+            {complex.avgPriceEok !== null ? formatPrice(complex.avgPriceEok, locale) : "-"}
           </span>
         </div>
         <div className="flex flex-col">
           <span className="text-[10px] text-assistive">{t.dealCountLabel || "총 거래건수"}</span>
           <span className="text-xs font-bold text-strong tabular-nums">
-            {complex.txCount}{t.countUnit}
+            {formatCount(complex.txCount)}{t.countUnit}
           </span>
         </div>
       </div>
@@ -102,7 +103,7 @@ export function SelectedComplexCard({
           <div className="flex items-center gap-1.5 text-xs text-warn">
             <Gavel size={13} className="text-warn shrink-0" />
             <span className="font-bold">
-              {t.auctionCount.replace("{count}", String(complex.auctionCount))}
+              {t.auctionCount.replace("{count}", formatCount(complex.auctionCount))}
               {complex.lowestAuctionPrice ? ` (${t.auctionMinPrice} ${complex.lowestAuctionPrice.toFixed(2)}${t.eokUnit})` : ""}
             </span>
           </div>

@@ -11,6 +11,7 @@ import { ActivityLogCharts } from "../components/activity/ActivityLogCharts";
 import { ActivityLogFilterBar } from "../components/activity/ActivityLogFilterBar";
 import { ActivityLogTable } from "../components/activity/ActivityLogTable";
 import { ActivityLogDetailModal } from "../components/activity/ActivityLogDetailModal";
+import { formatCount } from "../lib/format";
 
 export function ActivityLogPage({ embedded = false }: { embedded?: boolean }) {
   const { t } = useLocale();
@@ -103,7 +104,7 @@ export function ActivityLogPage({ embedded = false }: { embedded?: boolean }) {
                 <Database className="h-5 w-5 text-amber-500" />
               </div>
               <div className="mt-2 text-lg sm:text-2xl font-black text-strong">
-                {stats.totalUsers}명 <span className="text-sm font-normal text-neutral">/</span> {stats.totalLogs}건
+                {formatCount(stats.totalUsers)}명 <span className="text-sm font-normal text-neutral">/</span> {formatCount(stats.totalLogs)}건
               </div>
               <div className="mt-1 text-[10px] text-assistive">시스템 내 등록된 누적 수치</div>
             </div>

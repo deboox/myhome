@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { AlertCircle, BarChart3, Database, PanelRightClose, PanelRightOpen, RefreshCw, X } from "lucide-react";
 import { RecentRuns } from "../../components/RecentRuns.js";
 import { RegionSearchInput } from "../../components/RegionSearchInput.js";
-import { classNames } from "../../lib/format.js";
+import { classNames, formatCount } from "../../lib/format.js";
 import { useLocale } from "../../lib/i18n.js";
 import type { DashboardState, RegionSearchResult } from "../../types.js";
 import { BentoGrid, BentoItem } from "../../components/common/BentoGrid.js";
@@ -115,7 +115,7 @@ export function DesktopDashboardView({
                   <Database size={13} className="text-primary shrink-0" />
                   <span>수집 지역 관리</span>
                   <span className="px-1.5 py-0.5 rounded-full bg-primary-light text-primary text-[10px] font-black tabular-nums">
-                    {dbRegionsCount}
+                    {formatCount(dbRegionsCount)}
                   </span>
                 </button>
               </div>

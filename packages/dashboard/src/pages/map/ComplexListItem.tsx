@@ -3,6 +3,7 @@ import { Map as MapIcon, ArrowRight, Bell, Gavel } from "lucide-react";
 import type { RegionMapComplexItem } from "@myhome/shared";
 import { ComplexMetaBadges } from "../../components/common/ComplexMetaBadges";
 import { useLocale } from "../../lib/i18n";
+import { formatCount, formatPrice } from "../../lib/format";
 
 export interface ComplexListItemProps {
   complex: RegionMapComplexItem;
@@ -29,7 +30,7 @@ export function ComplexListItem({
   onNavigateToRules,
   onOpenAuction,
 }: ComplexListItemProps) {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const hasCoords = c.lat !== null && c.lng !== null;
   const discountPct =
     c.auctionCount != null && c.auctionCount > 0 && c.latestPriceEok && c.latestPriceEok > 0 && c.lowestAuctionPrice
@@ -68,7 +69,7 @@ export function ComplexListItem({
           </span>
         )}
         <strong className="text-xs text-primary font-black tabular-nums shrink-0">
-          {c.latestPriceEok !== null ? `${c.latestPriceEok}억` : "-"}
+          {c.latestPriceEok !== null ? formatPrice(c.latestPriceEok, locale) : "-"}
         </strong>
       </div>
 
@@ -76,13 +77,13 @@ export function ComplexListItem({
       <div className="flex items-center gap-2 mt-0.5 text-[11px] text-slate-500 dark:text-slate-400 truncate">
         {c.avgPriceEok !== null && (
           <span className="shrink-0">
-            {t.avgDealPrice || "평균"} {c.avgPriceEok}억
+            {t.avgDealPrice || "평균"} {formatPrice(c.avgPriceEok, locale)}
           </span>
         )}
-        <span className="shrink-0">{c.txCount}건</span>
+        <span className="shrink-0">{formatCount(c.txCount)}건</span>
         {c.latestDealDate && <span className="truncate">{c.latestDealDate}</span>}
         {c.totalHouseholds != null && (
-          <span className="shrink-0">{c.totalHouseholds.toLocaleString()}세대</span>
+          <span className="shrink-0">{formatCount(c.totalHouseholds)}세대</span>
         )}
       </div>
 
@@ -113,7 +114,7 @@ export function ComplexListItem({
             >
               <Gavel size={10} className="shrink-0" />
               <span className="truncate">
-                {t.auctionCount.replace("{count}", String(c.auctionCount))}
+                {t.auctionCount.replace("{count}", formatCount(c.auctionCount))}
                 {c.lowestAuctionPrice ? ` · ${t.auctionMinPrice} ${c.lowestAuctionPrice.toFixed(2)}${t.eokUnit}` : ""}
                 {discountPct != null && discountPct > 0 ? ` (-${discountPct}%)` : ""}
                 {c.nextSaleDate ? ` · ${c.nextSaleDate.slice(5)}` : ""}

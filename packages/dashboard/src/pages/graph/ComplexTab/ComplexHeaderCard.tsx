@@ -3,6 +3,7 @@ import { ChevronDown, ChevronUp, HelpCircle } from "lucide-react";
 import { useLocale } from "../../../lib/i18n.js";
 import type { ComplexMetaFilter } from "@myhome/shared";
 import { COMPLEX_HEADER_STICKY_CLASS } from "../../../lib/complexAnalysisLayout.js";
+import { formatCount } from "../../../lib/format.js";
 
 interface ComplexHeaderCardProps {
   complexName: string;
@@ -102,7 +103,7 @@ export function ComplexHeaderCard({
                 metaFilter.minHouseholds &&
                 (info.totalHouseholds ?? 0) < metaFilter.minHouseholds
               ) {
-                reasons.push(`${metaFilter.minHouseholds}세대 미만`);
+                reasons.push(`${formatCount(metaFilter.minHouseholds)}세대 미만`);
               }
               if (
                 metaFilter.minParkingPerHousehold &&
@@ -145,13 +146,13 @@ export function ComplexHeaderCard({
               <div className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-neutral">
                 {detailData.complexInfo.totalHouseholds && (
                   <span className="inline-flex items-center gap-1 bg-alternative border border-normal px-2.5 py-0.5 rounded-md">
-                    🏠 {detailData.complexInfo.totalHouseholds.toLocaleString()}세대
+                    🏠 {formatCount(detailData.complexInfo.totalHouseholds)}세대
                   </span>
                 )}
                 {detailData.complexInfo.parkingPerHousehold && (
                   <span
                     className="inline-flex items-center gap-1 bg-alternative border border-normal px-2.5 py-0.5 rounded-md"
-                    title={`총 주차대수: ${detailData.complexInfo.totalParking}대`}
+                    title={`총 주차대수: ${formatCount(detailData.complexInfo.totalParking)}대`}
                   >
                     🚗 주차 {detailData.complexInfo.parkingPerHousehold}대
                   </span>

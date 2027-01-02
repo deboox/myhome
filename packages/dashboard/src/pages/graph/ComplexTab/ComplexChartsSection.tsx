@@ -18,6 +18,7 @@ import {
   COMPLEX_FLOOR_CHART_HEIGHT_CLASS,
 } from "../../../lib/complexAnalysisLayout.js";
 import { STAT_CARD_ROW_CLASS } from "../../../lib/statGridLayout.js";
+import { formatCount, formatNumber } from "../../../lib/format.js";
 
 interface ComplexChartsSectionProps {
   kpiData: any;
@@ -80,7 +81,7 @@ export function ComplexChartsSection({
         title={title}
         badge={
           <span className="shrink-0 rounded-full bg-primary-light px-2 py-0.5 text-[10px] font-semibold text-primary tabular-nums">
-            {count}
+            {formatCount(count)}
             {t.countUnit}
           </span>
         }
@@ -127,7 +128,7 @@ export function ComplexChartsSection({
       ? [
           {
             key: "경매",
-            label: t.auctionCount.replace("{count}", String(auctions.length)),
+            label: t.auctionCount.replace("{count}", formatCount(auctions.length)),
             color: "#f43f5e",
           },
         ]
@@ -173,7 +174,7 @@ export function ComplexChartsSection({
                 compact
                 icon={Layers}
                 label={t.pastYearVolume}
-                value={`${kpiData.pastYearVolume}${t.countUnit}`}
+                value={`${formatCount(kpiData.pastYearVolume)}${t.countUnit}`}
               />
               <StatCard
                 compact
@@ -214,11 +215,11 @@ export function ComplexChartsSection({
             >
               <CartesianGrid {...chartGridProps} />
               <XAxis dataKey="month" {...xAxisProps} />
-              <YAxis yAxisId="left" {...yAxisProps} tickFormatter={(v) => `${v}${t.eokUnit}`} />
+              <YAxis yAxisId="left" {...yAxisProps} tickFormatter={(v) => `${formatNumber(Number(v))}${t.eokUnit}`} />
               <YAxis
                 yAxisId="right"
                 {...secondaryYAxisProps}
-                tickFormatter={(v) => `${v}${t.countUnit}`}
+                tickFormatter={(v) => `${formatCount(Number(v))}${t.countUnit}`}
                 hide={!!hiddenKeys["거래량"]}
               />
               <Tooltip
@@ -306,8 +307,8 @@ export function ComplexChartsSection({
                   label={{
                     value:
                       tier === "mobile"
-                        ? `${minPriceEok.toFixed(1)}${t.eokUnit}${failedCnt > 0 ? ` (${failedCnt})` : ""}`
-                        : `${t.auctionChartRefMinPrice}: ${minPriceEok.toFixed(2)}${t.eokUnit}${failedCnt > 0 ? ` (${t.auctionFailedCount.replace("{count}", String(failedCnt))})` : ""}`,
+                        ? `${minPriceEok.toFixed(1)}${t.eokUnit}${failedCnt > 0 ? ` (${formatCount(failedCnt)})` : ""}`
+                        : `${t.auctionChartRefMinPrice}: ${minPriceEok.toFixed(2)}${t.eokUnit}${failedCnt > 0 ? ` (${t.auctionFailedCount.replace("{count}", formatCount(failedCnt))})` : ""}`,
                     position: "insideBottomRight",
                     fill: "#f43f5e",
                     fontSize: tier === "mobile" ? 9 : 10,
@@ -352,11 +353,11 @@ export function ComplexChartsSection({
                 {...xAxisProps}
                 tickFormatter={(v) => `${v}${t.floorUnit}`}
               />
-              <YAxis yAxisId="left" {...yAxisProps} tickFormatter={(v) => `${v}${t.eokUnit}`} />
+              <YAxis yAxisId="left" {...yAxisProps} tickFormatter={(v) => `${formatNumber(Number(v))}${t.eokUnit}`} />
               <YAxis
                 yAxisId="right"
                 {...secondaryYAxisProps}
-                tickFormatter={(v) => `${v}${t.countUnit}`}
+                tickFormatter={(v) => `${formatCount(Number(v))}${t.countUnit}`}
                 hide={!!floorHiddenKeys["거래량"]}
               />
               <Tooltip

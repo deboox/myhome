@@ -1,5 +1,5 @@
 import React from "react";
-import { classNames } from "../../lib/format";
+import { classNames, formatNumber } from "../../lib/format";
 
 export interface ChartTooltipItem {
   name: string;
@@ -53,7 +53,11 @@ export function ChartTooltip({
         {payload.map((entry, index) => {
           const color = entry.color || "var(--color-chart-primary)";
           const name = entry.name || entry.dataKey || `항목 ${index + 1}`;
-          const formattedValue = formatter ? formatter(entry.value, name) : entry.value;
+          const formattedValue = formatter
+            ? formatter(entry.value, name)
+            : typeof entry.value === "number"
+              ? formatNumber(entry.value)
+              : entry.value;
 
           return (
             <div key={`${name}-${index}`} className="flex items-center justify-between gap-3">

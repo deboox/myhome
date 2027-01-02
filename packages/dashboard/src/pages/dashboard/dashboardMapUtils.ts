@@ -1,4 +1,4 @@
-import { classNames } from "../../lib/format.js";
+import { classNames, formatCount } from "../../lib/format.js";
 import { attachMarkerTap } from "../../lib/mapGesture.js";
 import type { RegionSummary } from "./RegionCollectModal.js";
 
@@ -36,7 +36,7 @@ export function createRegionMarkerElement({
         <div class="w-3.5 h-3.5 rounded-full bg-indigo-600 border-2 border-white shadow-md opacity-80 hover:opacity-100"></div>
         <div class="absolute bottom-full mb-1 hidden group-hover:flex flex-col items-center z-[60] whitespace-nowrap">
           <div class="px-2.5 py-1 bg-slate-900 text-white text-[11px] font-bold rounded-lg shadow-xl border border-slate-700">
-            ${shortName} (${region.transactionCount.toLocaleString()}건)
+            ${shortName} (${formatCount(region.transactionCount)}건)
           </div>
           <div class="w-0 h-0 border-l-4 border-l-transparent border-r-4 border-r-transparent border-t-4 border-t-slate-900"></div>
         </div>
@@ -58,7 +58,7 @@ export function createRegionMarkerElement({
     const titleEl = document.createElement("div");
     titleEl.className =
       "text-xs font-black text-strong whitespace-nowrap overflow-hidden text-ellipsis flex items-center justify-center gap-1.5";
-    const countText = `${region.transactionCount.toLocaleString()}건`;
+    const countText = `${formatCount(region.transactionCount)}건`;
 
     if (isAdmin) {
       titleEl.innerHTML = `<span>${shortName}</span><span class="text-primary font-extrabold text-[10.5px]">${countText}</span>`;

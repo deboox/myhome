@@ -12,6 +12,7 @@ import { useLocale } from "../../lib/i18n.js";
 import type { DashboardState, WatchRule } from "../../types.js";
 import { RuleForm } from "./RuleForm.js";
 import { RuleList } from "./RuleList.js";
+import { formatCount } from "../../lib/format.js";
 
 interface RulesPageProps {
   state: DashboardState | undefined;
@@ -126,18 +127,18 @@ export function RulesPage({
               <StatCard
                 icon={CheckCircle2}
                 label={t.ruleSummaryActive}
-                value={`${activeCount}${t.unitCount}`}
+                value={`${formatCount(activeCount)}${t.unitCount}`}
                 tone="good"
               />
               <StatCard
                 icon={PauseCircle}
                 label={t.ruleSummaryPaused}
-                value={`${pausedCount}${t.unitCount}`}
+                value={`${formatCount(pausedCount)}${t.unitCount}`}
               />
               <StatCard
                 icon={Gauge}
                 label={t.ruleSummaryQuota}
-                value={isAdmin ? t.ruleSummaryUnlimited : `${rules.length} / 5`}
+                value={isAdmin ? t.ruleSummaryUnlimited : `${formatCount(rules.length)} / 5`}
                 tone={!isAdmin && rules.length >= 5 ? "warn" : "default"}
               />
               <StatCard
@@ -155,7 +156,7 @@ export function RulesPage({
               <div className="flex items-center gap-2">
                 <h2 className="text-base sm:text-lg font-bold text-strong tracking-tight">{t.ruleListTitle}</h2>
                 <span className="text-xs font-bold text-neutral bg-elevated border border-normal px-2 py-0.5 rounded-full tabular-nums">
-                  {filteredRules.length}
+                  {formatCount(filteredRules.length)}
                   {t.unitCount}
                 </span>
               </div>
@@ -164,9 +165,9 @@ export function RulesPage({
                 value={statusFilter}
                 onChange={setStatusFilter}
                 options={[
-                  { value: "all", label: `${t.ruleFilterAll} (${rules.length})` },
-                  { value: "active", label: `${t.ruleFilterActive} (${activeCount})` },
-                  { value: "paused", label: `${t.ruleFilterPaused} (${pausedCount})` },
+                  { value: "all", label: `${t.ruleFilterAll} (${formatCount(rules.length)})` },
+                  { value: "active", label: `${t.ruleFilterActive} (${formatCount(activeCount)})` },
+                  { value: "paused", label: `${t.ruleFilterPaused} (${formatCount(pausedCount)})` },
                 ]}
               />
             </div>

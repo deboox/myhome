@@ -5,6 +5,7 @@ import { ResponsiveModal } from "../../components/ui/ResponsiveModal.js";
 import { Button } from "../../components/ui/Button.js";
 import type { RegionSearchResult } from "../../types.js";
 import type { RegionSummary } from "./RegionCollectModal.js";
+import { formatCount } from "../../lib/format.js";
 
 interface RegionManagerModalProps {
   isOpen: boolean;
@@ -49,7 +50,7 @@ export function RegionManagerModal({
           <Database size={18} className="text-primary" />
           <span>수집 지역 관리</span>
           <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-primary-light text-primary tabular-nums">
-            총 {dbRegions.length}개 지역
+            총 {formatCount(dbRegions.length)}개 지역
           </span>
         </span>
       }
@@ -116,7 +117,7 @@ export function RegionManagerModal({
                     <span>
                       적재 실거래:{" "}
                       <strong className="text-strong font-black tabular-nums">
-                        {region.transactionCount.toLocaleString("ko-KR")}건
+                        {formatCount(region.transactionCount)}건
                       </strong>
                     </span>
                     <span className="flex items-center gap-1 font-mono tabular-nums">

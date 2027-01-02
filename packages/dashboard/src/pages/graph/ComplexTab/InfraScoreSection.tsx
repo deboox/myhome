@@ -18,6 +18,7 @@ import {
   MAP_CIRCLE_STYLES,
 } from "../../../lib/mapTheme.js";
 import { InfraBuildingSummary } from "./InfraBuildingSummary.js";
+import { formatCount } from "../../../lib/format.js";
 import {
   COMPLEX_INFRA_MAP_GRID_CLASS,
   COMPLEX_INFRA_MAP_HEIGHT_CLASS,
@@ -271,7 +272,7 @@ export function InfraScoreSection({ detailData, showDetailInfras }: InfraScoreSe
                               지하철
                             </span>
                             <span className="font-semibold text-strong">
-                              {info.details.metroCount}개
+                              {formatCount(info.details.metroCount)}개
                               {info.details.metroMinDistance !== null
                                 ? ` (${info.details.metroMinDistance}m)`
                                 : " (-)"}

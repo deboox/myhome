@@ -11,6 +11,7 @@ import {
 } from "../../../components/charts/index.js";
 import { useLocale } from "../../../lib/i18n.js";
 import { BoxPlotTooltip } from "./TooltipComponents.js";
+import { formatCount, formatNumber } from "../../../lib/format.js";
 
 interface TimeSeriesSectionProps {
   monthlyChartData: any[];
@@ -143,7 +144,7 @@ export function TimeSeriesSection({
         <YAxis
           yAxisId="left"
           {...yAxisProps}
-          tickFormatter={(v) => `${v}억`}
+          tickFormatter={(v) => `${formatNumber(Number(v))}억`}
           domain={[
             (dataMin: number) => Math.max(0, Math.floor(dataMin * 0.88)),
             (dataMax: number) => Math.ceil(dataMax * 1.05),
@@ -152,7 +153,7 @@ export function TimeSeriesSection({
         <YAxis
           yAxisId="right"
           {...secondaryYAxisProps}
-          tickFormatter={(v) => `${v}건`}
+          tickFormatter={(v) => `${formatCount(Number(v))}건`}
           domain={[0, (dataMax: number) => Math.ceil(dataMax * 1.3)]}
           hide={!monthlyVisible.volume}
         />

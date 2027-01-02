@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { RegionSearchInput } from "../../components/RegionSearchInput.js";
 import { TelegramGuideModal } from "../../components/TelegramGuideModal.js";
-import { classNames } from "../../lib/format.js";
+import { classNames, formatCount } from "../../lib/format.js";
 import { useLocale } from "../../lib/i18n.js";
 import type { ComparisonCriteria, WatchRule } from "../../types.js";
 import { RuleFormStepComplex } from "./RuleFormStepComplex.js";
@@ -76,7 +76,7 @@ export function RuleForm(props: RuleFormProps) {
         <div className="bg-primary-light border border-primary/20 rounded-xl p-3 text-xs text-primary font-bold flex flex-wrap justify-between items-center gap-2 animate-fade-in">
           <span>💡 일반 사용자는 알림 규칙을 최대 5개까지 생성할 수 있습니다.</span>
           <span className="bg-elevated px-2.5 py-0.5 rounded-full text-xs shrink-0 whitespace-nowrap tabular-nums">
-            {currentRulesCount} / 5개
+            {formatCount(currentRulesCount)} / 5개
           </span>
         </div>
       )}
@@ -384,7 +384,7 @@ export function RuleForm(props: RuleFormProps) {
             </div>
             {!isAdmin && !editingRule && currentRulesCount >= 5 && (
               <p className="text-[11px] text-warn font-semibold text-center mt-2">
-                ⚠️ 최대 5개의 규칙만 등록 가능하여 신규 추가가 제한됩니다. (현재: {currentRulesCount}/5개)
+                ⚠️ 최대 5개의 규칙만 등록 가능하여 신규 추가가 제한됩니다. (현재: {formatCount(currentRulesCount)}/5개)
               </p>
             )}
           </div>

@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Building2, History, Pencil, Play, RefreshCw, Trash2 } from "lucide-react";
 import { deleteRule, logActivity, patchRule, runRule } from "../../api.js";
-import { classNames, formatDate } from "../../lib/format.js";
+import { classNames, formatDate, formatCount } from "../../lib/format.js";
 import { useLocale } from "../../lib/i18n.js";
 import { useInfiniteSlice } from "../../hooks/useInfiniteSlice.js";
 import { ScrollSentinel } from "../../components/common/ScrollSentinel.js";
@@ -106,7 +106,7 @@ export function RuleList({ rules, onChanged, onEdit }: RuleListProps) {
                     <span className="bg-warn-light text-warn px-1.5 py-0.5 rounded text-[11px] font-bold">
                       {rule.kind === "auction" ? t.ruleKindAuction : t.ruleKindBoth}
                       {rule.maxFailedCount !== undefined
-                        ? ` (≤${t.auctionFailedCount.replace("{count}", String(rule.maxFailedCount))})`
+                        ? ` (≤${t.auctionFailedCount.replace("{count}", formatCount(rule.maxFailedCount))})`
                         : ""}
                     </span>
                   )}

@@ -12,6 +12,7 @@ import { useInfiniteSlice } from "../../../hooks/useInfiniteSlice.js";
 import { ScrollSentinel } from "../../../components/common/ScrollSentinel.js";
 import type { NearbyStationDataState } from "./useNearbyStationData.js";
 import type { MergedStationComplex } from "./types.js";
+import { formatCount } from "../../../lib/format.js";
 
 interface StationComplexListProps {
   state: NearbyStationDataState;
@@ -54,7 +55,7 @@ export function StationComplexList({
           {t.nearbyComplexesTitle || "반경 내 단지 정보"}
         </span>
         <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-primary-light text-primary tabular-nums">
-          {mergedComplexes.length} {t.unitComplex || "개"}
+          {formatCount(mergedComplexes.length)} {t.unitComplex || "개"}
         </span>
       </div>
 
@@ -81,7 +82,7 @@ export function StationComplexList({
                 title={t.alertRegisterTip || "반경 내 모든 단지를 관심 조건 알림 규칙으로 등록합니다."}
               >
                 <Bell size={13} />
-                {t.allComplexAlertRegister || "전체 단지 알림 등록"} ({searchResult.complexes.length}
+                {t.allComplexAlertRegister || "전체 단지 알림 등록"} ({formatCount(searchResult.complexes.length)}
                 {t.unitComplex || "개"})
               </button>
             )}

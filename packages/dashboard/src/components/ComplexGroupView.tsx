@@ -1,6 +1,6 @@
 import { Minus, TrendingDown, TrendingUp } from "lucide-react";
 import { useMemo, useState } from "react";
-import { classNames } from "../lib/format";
+import { classNames, formatCount } from "../lib/format";
 import type { TransactionRecord } from "../types";
 
 type AreaGroup = {
@@ -27,15 +27,15 @@ const copy = {
     noData: "표시할 거래가 없습니다.",
     unknownArea: "평수 미상",
     unitCount: "건",
-    totalCount: "총 {count}건 거래",
-    areasCount: "평수 {count}개",
+    totalCount: "총 {formatCount(count)}건 거래",
+    areasCount: "평수 {formatCount(count)}개",
     noChange: "변동 없음",
     unitDeal: "억",
     min: "최저",
     avg: "평균",
     max: "최고",
     closeHistory: "거래 내역 닫기",
-    viewHistory: "거래 내역 {count}건 보기",
+    viewHistory: "거래 내역 {formatCount(count)}건 보기",
     recent: "최근"
   },
   en: {
@@ -43,15 +43,15 @@ const copy = {
     noData: "No transactions to display.",
     unknownArea: "Unknown Area",
     unitCount: "deals",
-    totalCount: "Total {count} deals",
-    areasCount: "{count} sizes",
+    totalCount: "Total {formatCount(count)} deals",
+    areasCount: "{formatCount(count)} sizes",
     noChange: "No change",
     unitDeal: "Eok",
     min: "Min",
     avg: "Avg",
     max: "Max",
     closeHistory: "Close History",
-    viewHistory: "View {count} deals",
+    viewHistory: "View {formatCount(count)} deals",
     recent: "Recent"
   }
 };
@@ -201,7 +201,7 @@ function ComplexGroupCard({
         <div className="min-w-0">
           <p className="font-bold text-strong truncate text-[15px]">{group.apartmentName}</p>
           <p className="mt-0.5 text-xs text-neutral">
-            {t.totalCount.replace("{count}", String(group.totalCount))} · {t.areasCount.replace("{count}", String(group.areas.length))}
+            {t.totalCount.replace("{count}", formatCount(group.totalCount))} · {t.areasCount.replace("{count}", formatCount(group.areas.length))}
           </p>
         </div>
       </div>
@@ -223,7 +223,7 @@ function ComplexGroupCard({
                   : "bg-alternative text-neutral hover:text-strong"
               )}
             >
-              {area.areaM2 !== undefined ? formatDispLabel(area.areaM2) : t.unknownArea} ({area.count}{t.unitCount})
+              {area.areaM2 !== undefined ? formatDispLabel(area.areaM2) : t.unknownArea} ({formatCount(area.count)}{t.unitCount})
             </button>
           ))}
         </div>
@@ -274,7 +274,7 @@ function ComplexGroupCard({
         }}
         className="text-[11px] font-bold text-primary hover:underline block"
       >
-        {expanded ? t.closeHistory : t.viewHistory.replace("{count}", String(activeArea.count))}
+        {expanded ? t.closeHistory : t.viewHistory.replace("{count}", formatCount(activeArea.count))}
       </button>
 
       {expanded && (

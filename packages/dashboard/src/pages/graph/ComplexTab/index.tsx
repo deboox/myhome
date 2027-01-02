@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Home, Gavel } from "lucide-react";
 import { useLocale } from "../../../lib/i18n.js";
-import { stripHtmlBreaks } from "../../../lib/format.js";
+import { stripHtmlBreaks, formatCount } from "../../../lib/format.js";
 import type { ComplexTabProps } from "./types.js";
 import { useComplexData } from "./useComplexData.js";
 import { ComplexHeaderCard } from "./ComplexHeaderCard.js";
@@ -104,7 +104,7 @@ export function ComplexTab(props: ComplexTabProps) {
             </div>
             <div>
               <div className="text-xs sm:text-sm font-black text-strong flex items-center gap-2">
-                <span>{t.auctionCount.replace("{count}", String(auctions.length))}</span>
+                <span>{t.auctionCount.replace("{count}", formatCount(auctions.length))}</span>
                 {auctions[0]?.minPrice && (
                   <span className="text-xs font-bold text-warn tabular-nums">
                     · {t.auctionMinPrice} {(auctions[0].minPrice / 100000000).toFixed(2)}

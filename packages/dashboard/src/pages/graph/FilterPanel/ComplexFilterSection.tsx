@@ -2,6 +2,7 @@ import React from "react";
 import { ChevronDown, Play, SlidersHorizontal } from "lucide-react";
 import { useLocale } from "../../../lib/i18n.js";
 import type { FilterPanelState } from "./useFilterPanelState.js";
+import { formatCount } from "../../../lib/format.js";
 
 interface ComplexFilterSectionProps {
   state: FilterPanelState;
@@ -218,7 +219,7 @@ export function ComplexFilterSection({
           <span>{t.detailOptionsBtn}</span>
           {activeOptionCount > 0 && (
             <span className="px-1.5 py-0.2 rounded-full bg-primary text-white text-[10px] font-black tabular-nums">
-              {activeOptionCount}
+              {formatCount(activeOptionCount)}
             </span>
           )}
         </button>

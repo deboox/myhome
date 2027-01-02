@@ -24,7 +24,7 @@ import { ConfirmDialog } from "./ui/ConfirmDialog";
 import { Button } from "./ui/Button";
 import { TableRowsSkeleton } from "./ui/Skeleton";
 import { useToast } from "./ui/Toast";
-import { classNames } from "../lib/format";
+import { classNames, formatCount } from "../lib/format";
 import {
   getMcpTokens,
   createMcpToken,
@@ -253,7 +253,7 @@ export function SettingsMcpSection({ t }: SettingsMcpSectionProps) {
           <div className="flex items-center gap-2">
             <Key className="w-5 h-5 text-warning" />
             <span>
-              {t.mcpTokenListTitle} ({tokens.length})
+              {t.mcpTokenListTitle} ({formatCount(tokens.length)})
             </span>
           </div>
         }
