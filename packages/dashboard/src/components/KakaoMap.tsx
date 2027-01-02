@@ -5,6 +5,7 @@ import type { TransactionRecord } from "../types";
 import { MapPin, ZoomIn, ZoomOut, Compass } from "lucide-react";
 import { createComplexMarkerHtml, calculatePriceQuartiles } from "../lib/mapTheme";
 import { MapLegend } from "./MapLegend";
+import { formatCount } from "../lib/format";
 
 const locale = "ko";
 const t = copy[locale];
@@ -196,7 +197,7 @@ export function KakaoMap({
           name: summary.apartmentName,
           priceEok: summary.avgPrice,
           priceText: `${summary.avgPrice.toFixed(1)}${t.unitDeal}`,
-          subText: `${summary.count}${t.unitCount}`,
+          subText: `${formatCount(summary.count)}${t.unitCount}`,
           isSelected,
           quartiles,
         });

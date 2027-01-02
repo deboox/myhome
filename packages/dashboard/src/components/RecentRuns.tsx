@@ -3,7 +3,7 @@ import { useState } from "react";
 import { deleteCheckRun } from "../api";
 import { SectionCard } from "./SectionCard";
 import { ConfirmDialog, useToast } from "./ui";
-import { classNames, formatDate } from "../lib/format";
+import { classNames, formatDate, formatCount } from "../lib/format";
 import type { CheckRun } from "../types";
 
 export function RecentRuns({
@@ -71,7 +71,7 @@ export function RecentRuns({
                       run.matched ? "bg-emerald-500/10 text-emerald-500" : "bg-neutral/10 text-neutral"
                     )}
                   >
-                    {run.matched ? `${run.matches.length}건 매칭` : "없음"}
+                    {run.matched ? `${formatCount(run.matches.length)}건 매칭` : "없음"}
                   </span>
                 </div>
 
@@ -125,7 +125,7 @@ export function RecentRuns({
           </div>
         ) : (
           <div className="text-center py-3 text-xs text-neutral cursor-pointer hover:text-strong transition-colors" onClick={onToggle}>
-            이력이 접혀 있습니다. 클릭하여 실행 결과를 확인하세요. (최근 {runs.length}건)
+            이력이 접혀 있습니다. 클릭하여 실행 결과를 확인하세요. (최근 {formatCount(runs.length)}건)
           </div>
         )}
       </SectionCard>

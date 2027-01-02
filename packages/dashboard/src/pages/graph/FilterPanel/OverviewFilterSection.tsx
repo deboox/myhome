@@ -1,6 +1,7 @@
 import { ChevronDown, Play, SlidersHorizontal } from "lucide-react";
 import { useLocale } from "../../../lib/i18n.js";
 import type { FilterPanelState } from "./useFilterPanelState.js";
+import { formatCount } from "../../../lib/format.js";
 
 interface OverviewFilterSectionProps {
   state: FilterPanelState;
@@ -18,7 +19,7 @@ export function OverviewFilterSection({
   const getSelectedRegionsText = () => {
     if (state.selectedRegions.length === 0) return (t as Record<string, string>).allRegions || "전체 지역";
     if (state.selectedRegions.length === 1) return state.selectedRegions[0].regionName;
-    return `${state.selectedRegions[0].regionName} 외 ${state.selectedRegions.length - 1}곳`;
+    return `${state.selectedRegions[0].regionName} 외 ${formatCount(state.selectedRegions.length - 1)}곳`;
   };
 
   const handleSelectAllRegions = () => {
@@ -83,7 +84,7 @@ export function OverviewFilterSection({
                 전체 해제
               </button>
               <span className="text-assistive ml-auto tabular-nums">
-                ({state.selectedRegions.length}/10)
+                ({formatCount(state.selectedRegions.length)}/10)
               </span>
             </div>
 
@@ -166,7 +167,7 @@ export function OverviewFilterSection({
           <span>{t.detailOptionsBtn}</span>
           {activeOptionCount > 0 && (
             <span className="px-1.5 py-0.2 rounded-full bg-primary text-white text-[10px] font-black tabular-nums">
-              {activeOptionCount}
+              {formatCount(activeOptionCount)}
             </span>
           )}
         </button>

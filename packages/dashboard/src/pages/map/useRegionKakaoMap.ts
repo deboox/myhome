@@ -4,6 +4,7 @@ import { createComplexMarkerHtml, getPriceTheme } from "../../lib/mapTheme.js";
 import { useKakaoMap } from "../../useKakaoMap.js";
 import { attachMarkerTap } from "../../lib/mapGesture.js";
 import type { MapBounds } from "./mapLayout.js";
+import { formatCount } from "../../lib/format.js";
 
 interface UseRegionKakaoMapProps {
   mapData: RegionMapData | null;
@@ -177,7 +178,7 @@ export function useRegionKakaoMap({
       const badge = auctionCount > 0
         ? `경매 ${auctionCount}건`
         : c.totalHouseholds
-        ? `${c.totalHouseholds >= 1000 ? "대단지 " : ""}${c.totalHouseholds.toLocaleString()}세대`
+        ? `${c.totalHouseholds >= 1000 ? "대단지 " : ""}${formatCount(c.totalHouseholds)}세대`
         : undefined;
 
       if (isDotOnly) {

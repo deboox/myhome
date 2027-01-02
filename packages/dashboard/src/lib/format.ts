@@ -35,11 +35,44 @@ export function formatYearMonth(ym?: string | number | null): string {
 }
 
 /**
- * 천 단위 콤마 포맷터 (수치 데이터)
+ * 숫자 표시 규격 (전 프로젝트 공통, docs/05_DESIGN.md §3):
+ * - 건수·개수·금액·세대수 등 화면 표시 숫자는 반드시 아래 포매터를 거쳐 천단위 콤마(ko-KR)를 적용한다.
+ * - 연도·버전·ID·전화번호·날짜·페이지 번호·순위·층수·비율/소수(%)·면적/좌표는 콤마 대상이 아니다.
+ * - 컴포넌트에서 `.toLocaleString()`을 직접 호출하지 않는다 (날짜 포맷 제외).
  */
-export function formatNumber(value?: number | null): string {
+export function formatNumber(
+  value?: number | null,
+  options?: Intl.NumberFormatOptions
+): string {
   if (value === undefined || value === null || isNaN(value)) return "0";
-  return value.toLocaleString("ko-KR");
+  return value.toLocaleString("ko-KR", options);
+}
+
+/** 건수·개수 (정수). 예: formatCount(12345) === "12,345" */
+export function formatCount(value?: number | null): string {
+  return formatNumber(value, { maximumFractionDigits: 0 });
+}
+
+/**
+ * 원 단위 금액 포맷터 (경매 감정가·최저입찰가 등).
+ * ko: "12억 3,456만원" / "12억원" / "3,456만원", en: "12.35 Eok"
+ */
+export function formatWonPrice(
+  price?: number | null,
+  locale: "ko" | "en" = "ko"
+): string {
+  if (!price || price <= 0) return "-";
+  if (locale === "en") {
+    return `${formatNumber(price / 100000000, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    })} Eok`;
+  }
+  const eok = Math.floor(price / 100000000);
+  const man = Math.floor((price % 100000000) / 10000);
+  if (eok > 0 && man > 0) return `${formatCount(eok)}억 ${formatCount(man)}만원`;
+  if (eok > 0) return `${formatCount(eok)}억원`;
+  return `${formatCount(man)}만원`;
 }
 
 /**
@@ -58,13 +91,13 @@ export function formatPrice(eok?: number | null, locale: "ko" | "en" = "ko"): st
   // 1억 미만인 경우 만원 단위 표기
   if (Math.abs(eok) < 1) {
     const manwon = Math.round(eok * 10000);
-    return `${manwon.toLocaleString("ko-KR")}만`;
+    return `${formatCount(manwon)}만`;
   }
 
   // 소수점이 00인 경우 정수만, 있는 경우 소수점 최대 2자리까지
   const fixed = eok.toFixed(2);
   const trimmed = fixed.endsWith(".00") ? fixed.slice(0, -3) : fixed.endsWith("0") ? fixed.slice(0, -1) : fixed;
-  return `${trimmed}억`;
+  return `${formatNumber(Number(trimmed), { maximumFractionDigits: 2 })}억`;
 }
 
 /**
@@ -82,7 +115,7 @@ export function formatArea(
 
   if (unit === "pyeong") {
     const pyeong = Math.round(areaM2 / 3.30578);
-    return showUnit ? `${pyeong}평` : String(pyeong);
+    return showUnit ? `${formatCount(pyeong)}평` : formatCount(pyeong);
   }
   const fixed = areaM2.toFixed(1).replace(/\.0$/, "");
   return showUnit ? `${fixed}㎡` : fixed;
@@ -93,7 +126,7 @@ export function formatArea(
  */
 export function formatPpy(ppy?: number | null): string {
   if (ppy === undefined || ppy === null || isNaN(ppy)) return "-";
-  return `${Math.round(ppy).toLocaleString("ko-KR")}만/평`;
+  return `${formatCount(Math.round(ppy))}만/평`;
 }
 
 /**

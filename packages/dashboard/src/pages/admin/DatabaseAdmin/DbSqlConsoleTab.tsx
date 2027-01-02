@@ -10,7 +10,7 @@ import {
   CardListSkeleton,
 } from "../../../components/ui/index.js";
 import { useInfiniteSlice } from "../../../hooks/useInfiniteSlice.js";
-import { classNames } from "../../../lib/format.js";
+import { classNames, formatCount } from "../../../lib/format.js";
 import { useLocale } from "../../../lib/i18n.js";
 import { useBreakpoint } from "../../../useBreakpoint.js";
 import { RowDetailModal } from "./RowDetailModal.js";
@@ -209,7 +209,7 @@ export function DbSqlConsoleTab(props: DbSqlConsoleTabProps) {
                     leftIcon={Table2}
                     onClick={() => setSchemaModalOpen(true)}
                   >
-                    {t.tablesList} ({tables.length})
+                    {t.tablesList} ({formatCount(tables.length)})
                   </Button>
                 )}
                 <button
@@ -316,7 +316,7 @@ export function DbSqlConsoleTab(props: DbSqlConsoleTabProps) {
                         {t.rowsCount}
                         {resultFilter && (
                           <span className="ml-1 text-primary">
-                            (필터됨: <b>{filteredRows.length}</b>건)
+                            (필터됨: <b>{formatCount(filteredRows.length)}</b>건)
                           </span>
                         )}
                       </span>

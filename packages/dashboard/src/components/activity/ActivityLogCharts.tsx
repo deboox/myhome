@@ -7,6 +7,7 @@ import { Calendar, X } from "lucide-react";
 import type { ActivityStats } from "../../types";
 import { formatActivityType } from "./activityUtils";
 import { BentoGrid, BentoItem } from "../common/index.js";
+import { formatCount } from "../../lib/format.js";
 import {
   CHART_THEME,
   ChartFrame,
@@ -151,7 +152,7 @@ export function ActivityLogCharts({
             <YAxis yAxisId="right" {...secondaryYAxisProps} allowDecimals={false} />
             <Tooltip
               content={
-                <ChartTooltip formatter={(value) => String(value)} />
+                <ChartTooltip formatter={(value) => formatCount(Number(value))} />
               }
               cursor={{ stroke: "var(--color-semantic-line-normal-normal)" }}
             />
@@ -233,7 +234,7 @@ export function ActivityLogCharts({
               ))}
             </Pie>
             <Tooltip
-              content={<ChartTooltip formatter={(value) => `${value}${t.countUnit || "건"}`} />}
+              content={<ChartTooltip formatter={(value) => `${formatCount(Number(value))}${t.countUnit || "건"}`} />}
             />
           </PieChart>
         </ChartFrame>
@@ -251,7 +252,7 @@ export function ActivityLogCharts({
                   {item.name}
                 </span>
                 <span className="shrink-0 font-semibold tabular-nums text-neutral">
-                  {item.value}
+                  {formatCount(item.value)}
                 </span>
               </div>
             ))}

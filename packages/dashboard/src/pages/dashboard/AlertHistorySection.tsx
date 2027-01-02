@@ -1,6 +1,6 @@
 import { Send, ChevronDown, ChevronUp } from "lucide-react";
 import { SectionCard } from "../../components/SectionCard";
-import { classNames, formatDate } from "../../lib/format";
+import { classNames, formatDate, formatCount } from "../../lib/format";
 import { useLocale } from "../../lib/i18n";
 import type { NotificationRecord } from "../../types";
 
@@ -73,7 +73,7 @@ export function AlertHistorySection({
           className="text-center py-3 text-xs text-neutral cursor-pointer hover:text-strong transition-colors"
           onClick={onToggle}
         >
-          {t.accordionAlertHistoryCollapsed} (최근 {notifications.length}건)
+          {t.accordionAlertHistoryCollapsed} (최근 {formatCount(notifications.length)}건)
         </div>
       )}
     </SectionCard>

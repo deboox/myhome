@@ -11,6 +11,7 @@ import { useFilterPanelState } from "./useFilterPanelState.js";
 import { OverviewFilterSection } from "./OverviewFilterSection.js";
 import { ComplexFilterSection } from "./ComplexFilterSection.js";
 import { PresetModal } from "./PresetModal.js";
+import { formatCount } from "../../../lib/format.js";
 
 export function FilterPanel({
   filter,
@@ -58,8 +59,8 @@ export function FilterPanel({
       chips.push({
         key: "minHouseholds",
         label: isEn
-          ? `${state.metaFilter.minHouseholds.toLocaleString()}+ units`
-          : `${state.metaFilter.minHouseholds.toLocaleString()}세대+`,
+          ? `${formatCount(state.metaFilter.minHouseholds)}+ units`
+          : `${formatCount(state.metaFilter.minHouseholds)}세대+`,
         onClear: () => state.setMetaFilter({ ...state.metaFilter, minHouseholds: undefined }),
       });
     }
@@ -98,7 +99,7 @@ export function FilterPanel({
         parts.push(
           state.selectedRegions.length === 1
             ? state.selectedRegions[0].regionName
-            : `${state.selectedRegions[0].regionName} 외 ${state.selectedRegions.length - 1}곳`
+            : `${state.selectedRegions[0].regionName} 외 ${formatCount(state.selectedRegions.length - 1)}곳`
         );
       }
     } else {

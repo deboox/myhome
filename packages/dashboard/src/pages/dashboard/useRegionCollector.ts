@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { addDbRegion, deleteDbRegion, fetchDbRegionsSummary, logActivity, searchTransactions } from "../../api.js";
 import type { RegionSummary } from "./RegionCollectModal.js";
+import { formatCount } from "../../lib/format.js";
 
 interface UseRegionCollectorProps {
   isAdmin?: boolean;
@@ -216,7 +217,7 @@ export function useRegionCollector({ isAdmin = false, onChanged }: UseRegionColl
         });
       } else {
         setUiFeedback({
-          message: `${modalData.regionName} 실거래 데이터 적재를 완료했습니다. (${totalRecordsCount.toLocaleString()}건 완료)`,
+          message: `${modalData.regionName} 실거래 데이터 적재를 완료했습니다. (${formatCount(totalRecordsCount)}건 완료)`,
           type: "success",
         });
       }

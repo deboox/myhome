@@ -2,6 +2,7 @@ import { Bell, CheckCircle2, Database, Send } from "lucide-react";
 import { StatCard } from "../../components/StatCard";
 import { useLocale } from "../../lib/i18n";
 import type { DashboardState } from "../../types";
+import { formatCount } from "../../lib/format";
 
 interface DashboardStatCardsProps {
   state: DashboardState;
@@ -38,14 +39,14 @@ export function DashboardStatCards({
 
   return (
     <section className={gridCls}>
-      <StatCard compact={fill} className={cardCls} icon={Bell} label={t.activeRules} value={`${stats.activeRules}${t.unitCount}`} tone="good" />
-      <StatCard compact={fill} className={cardCls} icon={CheckCircle2} label={t.totalMatches} value={`${stats.matches}${t.unitCount}`} />
+      <StatCard compact={fill} className={cardCls} icon={Bell} label={t.activeRules} value={`${formatCount(stats.activeRules)}${t.unitCount}`} tone="good" />
+      <StatCard compact={fill} className={cardCls} icon={CheckCircle2} label={t.totalMatches} value={`${formatCount(stats.matches)}${t.unitCount}`} />
       <StatCard
         compact={fill}
         className={cardCls}
         icon={Send}
         label={t.sentNotifications}
-        value={`${stats.sent}${t.unitCount}`}
+        value={`${formatCount(stats.sent)}${t.unitCount}`}
         tone={state.config.telegramConfigured ? "good" : "warn"}
         onClick={() => onNavigate && onNavigate("rules")}
       />

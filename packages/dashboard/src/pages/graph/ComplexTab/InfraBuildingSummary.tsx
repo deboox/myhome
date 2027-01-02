@@ -1,6 +1,7 @@
 import React from "react";
 import { Train } from "lucide-react";
 import { COMPLEX_INFRA_SIDE_HEIGHT_CLASS } from "../../../lib/complexAnalysisLayout.js";
+import { formatCount } from "../../../lib/format.js";
 
 interface InfraBuildingSummaryProps {
   detailData: any;
@@ -60,7 +61,7 @@ export function InfraBuildingSummary({ detailData, getTravelTime }: InfraBuildin
               <div className="flex justify-between text-neutral">
                 <span>총 세대수</span>
                 <span className="font-bold text-strong">
-                  {detailData.complexInfo.totalHouseholds.toLocaleString()}세대
+                  {formatCount(detailData.complexInfo.totalHouseholds)}세대
                 </span>
               </div>
             )}

@@ -36,7 +36,7 @@ import { useInfiniteSlice } from "../hooks/useInfiniteSlice";
 import { useRegionCollector } from "./dashboard/useRegionCollector";
 import { RegionManagerModal } from "./dashboard/RegionManagerModal";
 import { RegionCollectModal } from "./dashboard/RegionCollectModal";
-import { formatNumber, formatPrice } from "../lib/format";
+import { formatNumber, formatPrice, formatCount } from "../lib/format";
 import { useLocale } from "../lib/i18n";
 import { Database, MapPin, Calendar, ClipboardList, TrendingUp, BarChart2, Building2 } from "lucide-react";
 import {
@@ -369,7 +369,7 @@ export function CollectPage({ embedded = false }: { embedded?: boolean }) {
                     <YAxis
                       yAxisId="count"
                       {...yAxisProps}
-                      tickFormatter={(v) => v.toLocaleString("ko-KR")}
+                      tickFormatter={(v) => formatCount(v)}
                       domain={[(dataMin: number) => Math.max(0, Math.floor(dataMin * 0.9)), "auto"]}
                     />
                     {/* 우측 Y: 평균 거래가 (억) */}
@@ -377,7 +377,7 @@ export function CollectPage({ embedded = false }: { embedded?: boolean }) {
                       yAxisId="price"
                       {...secondaryYAxisProps}
                       tick={{ fontSize: 11, fill: CHART_THEME.accent, fontFamily: "monospace" }}
-                      tickFormatter={(v) => `${v}${locale === "ko" ? "억" : "B"}`}
+                      tickFormatter={(v) => `${formatNumber(Number(v))}${locale === "ko" ? "억" : "B"}`}
                     />
                     <Tooltip
                       content={<CustomTooltip />}
@@ -459,7 +459,7 @@ export function CollectPage({ embedded = false }: { embedded?: boolean }) {
                       </div>
                       <div className="flex-shrink-0 text-right">
                         <span className="text-xs font-black font-mono text-primary bg-primary/10 border border-primary/20 px-2.5 py-0.5 rounded-full">
-                          {item.count.toLocaleString()}{t.unitCount}
+                          {formatCount(item.count)}{t.unitCount}
                         </span>
                       </div>
                     </div>

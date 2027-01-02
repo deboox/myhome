@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { RegionSearchInput } from "./RegionSearchInput";
 import type { RegionSearchResult } from "../types";
 import styles from "./MultiRegionSelect.module.css";
+import { formatCount } from "../lib/format";
 
 interface MultiRegionSelectProps {
   selected: Array<{ lawdCode: string; regionName: string }>;
@@ -50,7 +51,7 @@ export default function MultiRegionSelect({ selected, onChange, placeholder }: M
           </span>
         ))}
         {extraCount > 0 && (
-          <span className={styles.extraChip}>+{extraCount}</span>
+          <span className={styles.extraChip}>+{formatCount(extraCount)}</span>
         )}
         {selected.length > 0 && (
           <button type="button" className={styles.clearAll} onClick={clearAll}>

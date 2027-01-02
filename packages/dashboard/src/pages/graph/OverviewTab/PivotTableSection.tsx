@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { SectionCard } from "../../../components/SectionCard.js";
 import { interpolateHeatColor } from "../../../components/charts/index.js";
 import { useLocale } from "../../../lib/i18n.js";
+import { formatCount } from "../../../lib/format.js";
 
 interface PivotTableSectionProps {
   sizeCategories: string[];
@@ -220,7 +221,7 @@ export function PivotTableSection({
                               className="text-[9px] mt-0.5 font-medium leading-none"
                               style={{ color: textColor, opacity: 0.8 }}
                             >
-                              {cell.count}건
+                              {formatCount(cell.count)}건
                             </span>
                           </>
                         )}
@@ -296,7 +297,7 @@ export function PivotTableSection({
                                     className="text-[9px] mt-0.5 font-medium leading-none"
                                     style={{ color: textColor, opacity: 0.8 }}
                                   >
-                                    {cell.count}건
+                                    {formatCount(cell.count)}건
                                   </span>
                                 </>
                               )}
@@ -333,7 +334,7 @@ export function PivotTableSection({
             <div className="space-y-1.5">
               <p className="text-neutral flex justify-between gap-4">
                 <span>총 거래량:</span>
-                <span className="font-bold text-strong">{pivotTooltip.cell.count} 건</span>
+                <span className="font-bold text-strong">{formatCount(pivotTooltip.cell.count)} 건</span>
               </p>
               <p
                 className="flex justify-between gap-4"

@@ -2,7 +2,7 @@ import React from "react";
 import { ExternalLink, Gavel, Calendar, Building2, Phone, AlertCircle, TrendingDown } from "lucide-react";
 import type { AuctionWithMatch, RegionMapComplexItem } from "@myhome/shared";
 import { useLocale } from "../lib/i18n.js";
-import { stripHtmlBreaks } from "../lib/format.js";
+import { stripHtmlBreaks, formatCount, formatPrice as formatPriceEok, formatWonPrice } from "../lib/format.js";
 import { ResponsiveModal } from "./ui/ResponsiveModal.js";
 import { Button } from "./ui/Button.js";
 
@@ -29,21 +29,7 @@ export function ComplexAuctionDetailModal({
       ? auctions
       : ((complex as any)?.auctions as AuctionWithMatch[] | undefined) || [];
 
-  const formatPrice = (price?: number | null) => {
-    if (!price || price <= 0) return "-";
-    if (locale === "en") {
-      return `${(price / 100000000).toFixed(2)} Eok`;
-    }
-    const eok = Math.floor(price / 100000000);
-    const man = Math.floor((price % 100000000) / 10000);
-    if (eok > 0 && man > 0) {
-      return `${eok}억 ${man.toLocaleString()}만원`;
-    }
-    if (eok > 0) {
-      return `${eok}억원`;
-    }
-    return `${man.toLocaleString()}만원`;
-  };
+  const formatPrice = (price?: number | null) => formatWonPrice(price, locale);
 
   return (
     <ResponsiveModal
@@ -64,7 +50,7 @@ export function ComplexAuctionDetailModal({
       }
       description={
         complex
-          ? `${complex.regionName} ${complex.dongName || ""} · ${complexAuctions.length}${t.auctionCases}`
+          ? `${complex.regionName} ${complex.dongName || ""} · ${formatCount(complexAuctions.length)}${t.auctionCases}`
           : undefined
       }
       footer={
@@ -84,15 +70,14 @@ export function ComplexAuctionDetailModal({
               <span className="text-neutral">
                 {t.latestDealPrice}:{" "}
                 <strong className="text-strong tabular-nums">
-                  {complex.latestPriceEok != null ? `${complex.latestPriceEok}${t.eokUnit}` : "-"}
+                  {complex.latestPriceEok != null ? formatPriceEok(complex.latestPriceEok, locale) : "-"}
                 </strong>
               </span>
               {complex.avgPriceEok != null && (
                 <span className="text-neutral">
                   {t.avgDealPrice}:{" "}
                   <strong className="text-strong tabular-nums">
-                    {complex.avgPriceEok}
-                    {t.eokUnit}
+                    {formatPriceEok(complex.avgPriceEok, locale)}
                   </strong>
                 </span>
               )}
@@ -169,7 +154,7 @@ export function ComplexAuctionDetailModal({
                       <div className="flex items-center gap-1.5">
                         {failedCnt > 0 && (
                           <span className="text-[11px] px-2 py-0.5 rounded-full bg-warn-light text-warn font-bold">
-                            {t.auctionFailedCount.replace("{count}", String(failedCnt))}
+                            {t.auctionFailedCount.replace("{count}", formatCount(failedCnt))}
                           </span>
                         )}
                         {(item.status || item.statusCd) && (
@@ -217,7 +202,7 @@ export function ComplexAuctionDetailModal({
 
                     {discountFromReal != null && latestPriceEok != null && (
                       <div className="text-[11px] flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-signal-light text-signal">
-                        <span>{t.auctionCompareRealPrice.replace("{price}", String(latestPriceEok))}</span>
+                        <span>{t.auctionCompareRealPrice.replace("{price}", formatPriceEok(latestPriceEok, locale))}</span>
                         <strong className="font-extrabold tabular-nums">
                           {discountFromReal > 0
                             ? t.auctionDiscountCheaper.replace("{rate}", String(discountFromReal))

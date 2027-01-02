@@ -29,7 +29,7 @@ import type {
   ComplexSearchResult,
 } from "../../../types.js";
 import { useLocale } from "../../../lib/i18n.js";
-import { stripHtmlBreaks } from "../../../lib/format.js";
+import { stripHtmlBreaks, formatCount, formatWonPrice } from "../../../lib/format.js";
 import { BentoGrid, BentoItem, ScrollSentinel } from "../../../components/common/index.js";
 import { CardListSkeleton, useToast } from "../../../components/ui/index.js";
 import { useInfiniteSlice } from "../../../hooks/useInfiniteSlice.js";
@@ -131,8 +131,8 @@ export function DbAuctionTab() {
         const errCnt = res.collect?.errors?.length ?? res.errorCount ?? 0;
         setCollectResult(
           locale === "ko"
-            ? `수집 완료: 총 ${fetched}건 수집, 단지 매칭 ${matched}건, 오류 ${errCnt}건`
-            : `Collection completed: ${fetched} fetched, ${matched} matched, ${errCnt} errors`
+            ? `수집 완료: 총 ${formatCount(fetched)}건 수집, 단지 매칭 ${formatCount(matched)}건, 오류 ${formatCount(errCnt)}건`
+            : `Collection completed: ${formatCount(fetched)} fetched, ${formatCount(matched)} matched, ${formatCount(errCnt)} errors`
         );
       }
       await refreshData();
@@ -184,11 +184,7 @@ export function DbAuctionTab() {
     }
   };
 
-  const formatPrice = (price?: number | null) => {
-    if (!price || price <= 0) return "-";
-    const eok = (price / 100000000).toFixed(2);
-    return `${eok}${t.eokUnit}`;
-  };
+  const formatPrice = (price?: number | null) => formatWonPrice(price, locale);
 
   const {
     visibleItems: visibleUnmatched,
@@ -275,7 +271,7 @@ export function DbAuctionTab() {
               {locale === "ko" ? "총 수집 경매 물건" : "Total Active Auctions"}
             </span>
             <div className="text-base sm:text-lg font-black text-strong mt-0.5">
-              {summary ? `${(summary.totalAuctions ?? summary.totalCount ?? 0).toLocaleString()}${t.countUnit}` : "-"}
+              {summary ? `${formatCount((summary.totalAuctions ?? summary.totalCount ?? 0))}${t.countUnit}` : "-"}
             </div>
           </div>
         </BentoItem>
@@ -286,7 +282,7 @@ export function DbAuctionTab() {
             </span>
             <div className="text-base sm:text-lg font-black text-rose-600 dark:text-rose-400 mt-0.5">
               {summary
-                ? `${(summary.totalComplexes ?? summary.activeCount ?? 0).toLocaleString()}${locale === "ko" ? "곳" : ""}`
+                ? `${formatCount((summary.totalComplexes ?? summary.activeCount ?? 0))}${locale === "ko" ? "곳" : ""}`
                 : "-"}
             </div>
           </div>
@@ -303,7 +299,7 @@ export function DbAuctionTab() {
           <div className="p-4 rounded-2xl bg-elevated border border-normal shadow-sm h-full">
             <span className="text-[11px] text-neutral">{t.auctionUnmatchedQueue}</span>
             <div className="text-base sm:text-lg font-black text-amber-600 dark:text-amber-400 mt-0.5">
-              {unmatched.length.toLocaleString()}
+              {formatCount(unmatched.length)}
               {t.countUnit}
             </div>
           </div>
@@ -317,7 +313,7 @@ export function DbAuctionTab() {
             <AlertTriangle size={16} className="text-amber-500" />
             <h3 className="text-sm font-black text-strong">{t.unmatchedQueueTitle}</h3>
             <span className="text-xs px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 font-bold">
-              {unmatched.length}
+              {formatCount(unmatched.length)}
               {t.countUnit}
             </span>
           </div>
@@ -388,7 +384,7 @@ export function DbAuctionTab() {
                           {t.auctionMinPrice}:{" "}
                           <strong className="text-rose-600 dark:text-rose-400">{formatPrice(item.minPrice)}</strong>
                         </span>
-                        <span>{t.auctionFailedCount.replace("{count}", String(failedCnt))}</span>
+                        <span>{t.auctionFailedCount.replace("{count}", formatCount(failedCnt))}</span>
                       </div>
 
                       {/* 자동 추천 후보 단지가 있는 경우 */}
@@ -412,7 +408,7 @@ export function DbAuctionTab() {
                                   : "bg-elevated border-normal text-strong hover:border-primary"
                               }`}
                             >
-                              {cand.complexName} ({Math.round(cand.distanceM)}m, {Math.round(cand.score * 100)}%)
+                              {cand.complexName} ({formatCount(Math.round(cand.distanceM))}m, {Math.round(cand.score * 100)}%)
                             </button>
                           ))}
                         </div>
@@ -508,7 +504,7 @@ export function DbAuctionTab() {
                   <tr key={r.id} className="hover:bg-normal/50 transition-colors">
                     <td className="py-2.5 px-3 whitespace-nowrap">{r.startedAt}</td>
                     <td className="py-2.5 px-3 font-mono">{r.lawdCode || "ALL"}</td>
-                    <td className="py-2.5 px-3 text-right font-mono font-bold">{r.requestCount}</td>
+                    <td className="py-2.5 px-3 text-right font-mono font-bold">{formatCount(r.requestCount)}</td>
                     <td className="py-2.5 px-3 text-right font-mono text-neutral">
                       {r.fetched ?? 0} / {r.totalCnt ?? 0}
                     </td>

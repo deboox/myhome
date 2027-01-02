@@ -10,7 +10,7 @@ import {
   ResponsiveModal,
 } from "../../../components/ui/index.js";
 import { useInfiniteSlice } from "../../../hooks/useInfiniteSlice.js";
-import { classNames } from "../../../lib/format.js";
+import { classNames, formatCount } from "../../../lib/format.js";
 import { useLocale } from "../../../lib/i18n.js";
 import type { BatchProgress, GeocodeStats } from "./types.js";
 
@@ -135,7 +135,7 @@ export function DbGeocodeTab(props: DbGeocodeTabProps) {
                       <span>
                         {batchProgress?.isPaused
                           ? t.geocodeBatchPausing || "수집 대기 중 (API 제한 방지)..."
-                          : `${t.geocodeCollecting || "수집 중"} (${batchProgress?.processed} / ${batchProgress?.total})`}
+                          : `${t.geocodeCollecting || "수집 중"} (${formatCount(batchProgress?.processed)} / ${formatCount(batchProgress?.total)})`}
                       </span>
                     </div>
                     <button
@@ -167,8 +167,8 @@ export function DbGeocodeTab(props: DbGeocodeTabProps) {
             {batchProgress && (
               <div className="text-[11px] font-semibold text-neutral flex items-center justify-between bg-alternative/40 p-2.5 rounded-lg border border-normal/50">
                 <span>
-                  진행 수치 · 성공 <span className="text-emerald-500 font-bold">{batchProgress.success}</span> | 실패{" "}
-                  <span className="text-warn font-bold">{batchProgress.failed}</span>
+                  진행 수치 · 성공 <span className="text-emerald-500 font-bold">{formatCount(batchProgress.success)}</span> | 실패{" "}
+                  <span className="text-warn font-bold">{formatCount(batchProgress.failed)}</span>
                 </span>
                 {batchProgress.failures.length > 0 && (
                   <Button
@@ -177,7 +177,7 @@ export function DbGeocodeTab(props: DbGeocodeTabProps) {
                     leftIcon={ListFilter}
                     onClick={() => setFailuresModalOpen(true)}
                   >
-                    실패 목록 ({batchProgress.failures.length}건)
+                    실패 목록 ({formatCount(batchProgress.failures.length)}건)
                   </Button>
                 )}
               </div>
@@ -187,7 +187,7 @@ export function DbGeocodeTab(props: DbGeocodeTabProps) {
               <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-[11px] text-emerald-600 font-bold space-y-1">
                 <p>✓ Geocoding 수집 배치 완료 {shouldStopBatch && "(사용자 요청으로 중단됨)"}</p>
                 <p>
-                  - 대상: {batchResult.total}건 / 성공: {batchResult.success}건 / 실패: {batchResult.failed}건
+                  - 대상: {formatCount(batchResult.total)}건 / 성공: {formatCount(batchResult.success)}건 / 실패: {formatCount(batchResult.failed)}건
                 </p>
               </div>
             )}
@@ -206,7 +206,7 @@ export function DbGeocodeTab(props: DbGeocodeTabProps) {
           <div className="space-y-2">
             <span className="text-xs font-bold text-strong flex items-center gap-1.5">
               <AlertCircle className="h-3.5 w-3.5 text-orange-500 shrink-0" />
-              {t.geocodePendingListTitle} ({pendingComplexes.length}건)
+              {t.geocodePendingListTitle} ({formatCount(pendingComplexes.length)}건)
             </span>
 
             {loadingPending ? (

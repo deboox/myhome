@@ -10,6 +10,7 @@ import {
 import { useLocale } from "../../lib/i18n";
 import { ResponsiveModal } from "../../components/ui/ResponsiveModal";
 import { Button } from "../../components/ui/Button";
+import { formatCount } from "../../lib/format";
 
 export interface RegionSummary {
   lawdCode: string;
@@ -125,7 +126,7 @@ export function RegionCollectModal({
               {loadingCollect ? (
                 <span>
                   {t.collectProgressStatus || "집계 중"}{" "}
-                  {collectProgress ? `(${collectProgress.processed}/${collectProgress.total})` : ""}
+                  {collectProgress ? `(${formatCount(collectProgress.processed)}/${formatCount(collectProgress.total)})` : ""}
                 </span>
               ) : (
                 <>
@@ -158,7 +159,7 @@ export function RegionCollectModal({
               <div>
                 <span className="text-assistive">기존 집계 건수</span>
                 <p className="font-bold text-strong mt-0.5 tabular-nums">
-                  {modalData.existingRegion.transactionCount.toLocaleString("ko-KR")}건
+                  {formatCount(modalData.existingRegion.transactionCount)}건
                 </p>
               </div>
               <div>
@@ -226,7 +227,7 @@ export function RegionCollectModal({
               <div className="flex-1 py-2 rounded-xl bg-primary-light text-primary font-bold flex items-center justify-center gap-2 border border-primary/20 text-xs">
                 <RefreshCw size={13} className="animate-spin text-primary shrink-0" />
                 <span className="tabular-nums">
-                  {t.collectingProgressText || "실거래 수집 중"} ({collectProgress.processed} / {collectProgress.total} 개월)
+                  {t.collectingProgressText || "실거래 수집 중"} ({formatCount(collectProgress.processed)} / {formatCount(collectProgress.total)} 개월)
                 </span>
               </div>
               <Button
@@ -257,8 +258,8 @@ export function RegionCollectModal({
             <div className="text-[11px] font-semibold text-neutral flex justify-between bg-alternative/40 p-2 rounded-lg border border-normal/50">
               <span>{t.progressStatsTitle || "진행 수치"}</span>
               <span className="tabular-nums">
-                성공: <span className="text-signal font-bold">{collectProgress.success}</span> | 실패:{" "}
-                <span className="text-warn font-bold">{collectProgress.failed}</span>
+                성공: <span className="text-signal font-bold">{formatCount(collectProgress.success)}</span> | 실패:{" "}
+                <span className="text-warn font-bold">{formatCount(collectProgress.failed)}</span>
               </span>
             </div>
 
@@ -266,7 +267,7 @@ export function RegionCollectModal({
               <div className="border border-warn/30 rounded-lg bg-warn-light p-3 space-y-2">
                 <div className="flex justify-between items-center text-[11px] font-bold text-warn">
                   <span>
-                    {t.collectFailuresTitle || "실거래 수집 실패 목록"} ({collectProgress.failures.length}건)
+                    {t.collectFailuresTitle || "실거래 수집 실패 목록"} ({formatCount(collectProgress.failures.length)}건)
                   </span>
                 </div>
                 <div className="overflow-y-auto max-h-40 border border-normal rounded bg-elevated text-[11px]">

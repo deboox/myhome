@@ -9,6 +9,7 @@ import { StationSearchCard } from "./StationSearchCard.js";
 import { StationComplexList } from "./StationComplexList.js";
 import { StationMapView } from "./StationMapView.js";
 import { StationDetailPanel } from "./StationDetailPanel.js";
+import { formatCount } from "../../../lib/format.js";
 import {
   stationLayoutMode,
   shouldAutoCloseStationList,
@@ -249,7 +250,7 @@ export function NearbyStationTab({
                 {sheetSnap === "peek" && !selectedComplex && (
                   <div className="flex items-center justify-between px-4 pt-1.5 pb-1">
                     <span className="text-xs font-bold text-strong tabular-nums">
-                      {state.mergedComplexes.length.toLocaleString("ko-KR")}개 단지
+                      {formatCount(state.mergedComplexes.length)}개 단지
                     </span>
                     <button
                       type="button"

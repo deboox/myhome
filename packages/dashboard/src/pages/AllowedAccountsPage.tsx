@@ -7,6 +7,7 @@ import { BentoGrid, BentoItem, ScrollSentinel, EmptyState } from "../components/
 import { loadSystemConfig, saveSystemConfig, addUserAccount } from "../api";
 import { useLocale } from "../lib/i18n";
 import { useInfiniteSlice } from "../hooks/useInfiniteSlice";
+import { formatCount } from "../lib/format";
 import {
   Button,
   IconButton,
@@ -260,14 +261,14 @@ export function AllowedAccountsPage({ onChanged, currentUserEmail, embedded = fa
             <StatCard
               icon={Users}
               label={locale === "ko" ? "전체 허용 계정" : "Total Allowed"}
-              value={`${allowedEmails.length}`}
+              value={`${formatCount(allowedEmails.length)}`}
             />
           </BentoItem>
           <BentoItem md={2} lg={4}>
             <StatCard
               icon={Shield}
               label={t.userRoleAdmin}
-              value={`${adminCount}`}
+              value={`${formatCount(adminCount)}`}
               tone="good"
             />
           </BentoItem>
@@ -275,7 +276,7 @@ export function AllowedAccountsPage({ onChanged, currentUserEmail, embedded = fa
             <StatCard
               icon={UserCheck}
               label={t.userRoleNormal}
-              value={`${normalCount}`}
+              value={`${formatCount(normalCount)}`}
             />
           </BentoItem>
         </BentoGrid>

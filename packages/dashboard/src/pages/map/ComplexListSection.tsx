@@ -21,6 +21,7 @@ import { useDragScroll } from "../../hooks/useDragScroll.js";
 import { useLocale } from "../../lib/i18n.js";
 import { ComplexListItem } from "./ComplexListItem.js";
 import type { SortOption } from "./types.js";
+import { formatCount } from "../../lib/format.js";
 
 interface ComplexListSectionProps {
   loading?: boolean;
@@ -128,8 +129,8 @@ export function ComplexListSection({
       chips.push({
         key: "minHouseholds",
         label: isEn
-          ? `${metaFilter.minHouseholds.toLocaleString()}+ units`
-          : `${metaFilter.minHouseholds.toLocaleString()}세대+`,
+          ? `${formatCount(metaFilter.minHouseholds)}+ units`
+          : `${formatCount(metaFilter.minHouseholds)}세대+`,
         onClear: () => setMetaFilter({ ...metaFilter, minHouseholds: undefined }),
       });
     }
@@ -300,7 +301,7 @@ export function ComplexListSection({
               <span className="hidden sm:inline">{t.detailFilterBtn}</span>
               {activeFilterCount > 0 && (
                 <span className="px-1.5 py-0.2 rounded-full bg-primary text-white text-[10px] font-black tabular-nums">
-                  {activeFilterCount}
+                  {formatCount(activeFilterCount)}
                 </span>
               )}
             </button>
@@ -373,11 +374,11 @@ export function ComplexListSection({
           {/* 개수 요약 + 정렬 + 활성 필터 인라인 */}
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-neutral">
             <span className="font-semibold text-strong tabular-nums shrink-0">
-              {filteredComplexes.length.toLocaleString("ko-KR")}
+              {formatCount(filteredComplexes.length)}
               {t.unitComplex || "개 단지"}
               {mapData && filteredComplexes.length !== mapData.totalComplexes && (
                 <span className="text-neutral font-normal">
-                  {" "}/ 전체 {mapData.totalComplexes.toLocaleString("ko-KR")}
+                  {" "}/ 전체 {formatCount(mapData.totalComplexes)}
                 </span>
               )}
             </span>
@@ -504,7 +505,7 @@ export function ComplexListSection({
               <div className="min-w-0">
                 <div className="text-xs font-bold text-strong">{t.batchGeocodeBtn}</div>
                 <div className="text-[11px] text-neutral mt-0.5 tabular-nums">
-                  {mapData.geocodedCount.toLocaleString("ko-KR")} / {mapData.totalComplexes.toLocaleString("ko-KR")}
+                  {formatCount(mapData.geocodedCount)} / {formatCount(mapData.totalComplexes)}
                 </div>
               </div>
               <Button
@@ -524,7 +525,7 @@ export function ComplexListSection({
               <div className="min-w-0">
                 <div className="text-xs font-bold text-strong">{t.batchBuildingMetaBtn}</div>
                 <div className="text-[11px] text-neutral mt-0.5 tabular-nums">
-                  {pendingBuildingMetaCount.toLocaleString("ko-KR")}개 대기
+                  {formatCount(pendingBuildingMetaCount)}개 대기
                 </div>
               </div>
               <Button

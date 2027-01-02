@@ -50,6 +50,8 @@
 | Metric Value | `.text-app-metric font-mono` | KPI 금액/수치 |
 
 - **숫자 콤마 표기**: `.toLocaleString("ko-KR")` 강제.
+- **숫자 포매터 규격 (전 프로젝트 공통)**: 화면 표시 숫자(건수·개수·금액·세대수·주차대수)는 공통 포매터 `packages/dashboard/src/lib/format.ts`를 거쳐 천단위 콤마(ko-KR)를 적용한다. 건수·개수는 `formatCount`, 일반 수치는 `formatNumber`, 억 단위 금액은 `formatPrice`(억/만), 원 단위 금액(경매 감정가·최저입찰가)은 `formatWonPrice`(억/만원), 평단가는 `formatPpy`, 면적은 `formatArea`를 쓴다. 컴포넌트에서 `.toLocaleString()`을 직접 호출하지 않는다(날짜 포맷 제외). 차트 축·툴팁, 지도 라벨, 토스트·확인 문구, 배지 숫자도 같은 규격을 따른다. i18n 문자열의 `{count}` 치환값도 `formatCount`로 만든다.
+- **콤마 제외 대상**: 연도·버전·ID(지역코드·물건번호 등)·전화번호·날짜/시각·페이지 번호·순위·층수·비율/소수(%)·면적/좌표·세대당 주차대수(소수)는 콤마를 적용하지 않는다.
 - **억 단위 소수점**: 100만원 단위 보존 위해 소수점 2자리(`.toFixed(2)`) 표준.
 
 ## 4. 공통 컴포넌트 표준

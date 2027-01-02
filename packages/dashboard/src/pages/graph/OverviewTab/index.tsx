@@ -9,6 +9,7 @@ import { useOverviewData } from "./useOverviewData.js";
 import { TimeSeriesSection } from "./TimeSeriesSection.js";
 import { PivotTableSection } from "./PivotTableSection.js";
 import { ComplexCompareSection } from "./ComplexCompareSection.js";
+import { formatCount } from "../../../lib/format.js";
 
 export function OverviewTab(props: OverviewTabProps) {
   const { t } = useLocale();
@@ -71,7 +72,7 @@ export function OverviewTab(props: OverviewTabProps) {
           <StatCard
             icon={BarChart3}
             label={t.overviewKpiTotalDeals}
-            value={`${kpi.totalDeals.toLocaleString("ko-KR")}${t.unitCount}`}
+            value={`${formatCount(kpi.totalDeals)}${t.unitCount}`}
             tone="good"
           />
           <StatCard
@@ -87,7 +88,7 @@ export function OverviewTab(props: OverviewTabProps) {
           <StatCard
             icon={Building2}
             label={t.overviewKpiComplexCount}
-            value={`${kpi.complexCount.toLocaleString("ko-KR")}${t.overviewKpiComplexUnit}`}
+            value={`${formatCount(kpi.complexCount)}${t.overviewKpiComplexUnit}`}
           />
       </div>
 

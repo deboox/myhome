@@ -1,6 +1,6 @@
 import React from "react";
 import { Users, Car, Calendar, ShieldCheck } from "lucide-react";
-import { classNames } from "../../lib/format";
+import { classNames, formatCount } from "../../lib/format";
 
 export interface ComplexMetaBadgesProps {
   totalHouseholds?: number | null;
@@ -57,7 +57,7 @@ export function ComplexMetaBadges({
           title="총 세대수"
         >
           <Users size={isSmall ? 11 : 13} className="text-slate-400" />
-          <span>{totalHouseholds.toLocaleString()}세대</span>
+          <span>{formatCount(totalHouseholds)}세대</span>
           {totalHouseholds >= 1000 && (
             <span className="ml-0.5 rounded bg-blue-500/10 px-1 text-[10px] font-bold text-blue-600 dark:text-blue-400">
               대단지
@@ -70,7 +70,7 @@ export function ComplexMetaBadges({
       {parkingPerHousehold !== null && parkingPerHousehold !== undefined && parkingPerHousehold > 0 && parkingStatus && (
         <span
           className={classNames(badgeBaseClass, parkingStatus.color)}
-          title={`총 ${totalParking?.toLocaleString() || "-"}대 주차`}
+          title={`총 ${totalParking ? formatCount(totalParking) : "-"}대 주차`}
         >
           <Car size={isSmall ? 11 : 13} />
           <span>세대당 {parkingPerHousehold.toFixed(2)}대</span>
@@ -82,7 +82,7 @@ export function ComplexMetaBadges({
       {totalParking !== null && totalParking !== undefined && totalParking > 0 && !parkingPerHousehold && (
         <span className={classNames(badgeBaseClass, "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700")}>
           <Car size={isSmall ? 11 : 13} className="text-slate-400" />
-          <span>총 {totalParking.toLocaleString()}대</span>
+          <span>총 {formatCount(totalParking)}대</span>
         </span>
       )}
 

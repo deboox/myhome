@@ -1,6 +1,6 @@
 import React from "react";
 import { ArrowUpDown, ArrowUp, ArrowDown } from "lucide-react";
-import { classNames } from "../../lib/format";
+import { classNames, formatNumber } from "../../lib/format";
 import { TableRowsSkeleton } from "../ui/Skeleton";
 import { EmptyState } from "./EmptyState";
 
@@ -165,7 +165,7 @@ export function DataTable<T>({
                         alignClass
                       )}
                     >
-                      {cellValue ?? "-"}
+                      {col.numeric && typeof cellValue === "number" ? formatNumber(cellValue) : (cellValue ?? "-")}
                     </td>
                   );
                 })}

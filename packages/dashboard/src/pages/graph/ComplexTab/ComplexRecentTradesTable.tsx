@@ -4,6 +4,7 @@ import { SectionCard } from "../../../components/SectionCard.js";
 import { ScrollSentinel } from "../../../components/common/ScrollSentinel.js";
 import { useInfiniteSlice } from "../../../hooks/useInfiniteSlice.js";
 import { useLocale } from "../../../lib/i18n.js";
+import { formatCount, formatPrice } from "../../../lib/format.js";
 
 interface ComplexRecentTradesTableProps {
   groupedTx: Array<{ dealDate: string; items: any[] }>;
@@ -23,7 +24,7 @@ export function ComplexRecentTradesTable({
   areaUnit,
   areaType = "supply",
 }: ComplexRecentTradesTableProps) {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
 
   const flatTx = useMemo(
     () => groupedTx.flatMap((group) => group.items),
@@ -45,7 +46,7 @@ export function ComplexRecentTradesTable({
         <span className="flex items-center gap-2">
           <Calendar size={18} className="text-primary" />
           <span className="tabular-nums">
-            최근 실거래 내역 ({(recentTxStats?.totalCount || totalCount).toLocaleString("ko-KR")}건)
+            최근 실거래 내역 ({formatCount((recentTxStats?.totalCount || totalCount))}건)
           </span>
         </span>
       }
@@ -90,7 +91,7 @@ export function ComplexRecentTradesTable({
                   </td>
                   <td className="py-1.5 px-2.5 whitespace-nowrap tabular-nums">{tx.floor}층</td>
                   <td className="py-1.5 px-2.5 whitespace-nowrap font-mono font-bold text-primary tabular-nums">
-                    {tx.priceEok}억
+                    {formatPrice(tx.priceEok, locale)}
                   </td>
                   <td className="hidden sm:table-cell py-1.5 px-2.5 whitespace-nowrap text-neutral">
                     {tx.aptDong || "-"}

@@ -15,6 +15,7 @@ import { BoxPlotTooltip } from "./TooltipComponents.js";
 import { fetchOverviewTopComplexes } from "../../../api/index.js";
 import { calculateBoxPlot } from "../../../lib/stats.js";
 import type { OverviewTopComplexItem, GraphFilter } from "@myhome/shared";
+import { formatCount, formatNumber } from "../../../lib/format.js";
 
 interface ComplexCompareSectionProps {
   filteredData: any[];
@@ -232,7 +233,7 @@ export function ComplexCompareSection({
     <ChartFrame
       title={(
         t.complexActiveRankTitleWithLimit || "거래가 활발한 아파트 단지 (상위 {limit}개)"
-      ).replace("{limit}", String(complexLimit))}
+      ).replace("{limit}", formatCount(complexLimit))}
       subtitle={t.complexClickHint}
       headerRight={headerControls}
       legend={
@@ -301,7 +302,7 @@ export function ComplexCompareSection({
         <YAxis
           yAxisId="left"
           {...yAxisProps}
-          tickFormatter={(v) => `${v}억`}
+          tickFormatter={(v) => `${formatNumber(Number(v))}억`}
           domain={[
             (dataMin: number) => Math.max(0, Math.floor(dataMin * 0.88)),
             (dataMax: number) => Math.ceil(dataMax * 1.05),
@@ -310,7 +311,7 @@ export function ComplexCompareSection({
         <YAxis
           yAxisId="right"
           {...secondaryYAxisProps}
-          tickFormatter={(v) => `${v}건`}
+          tickFormatter={(v) => `${formatCount(Number(v))}건`}
           domain={[0, (dataMax: number) => Math.ceil(dataMax * 1.3)]}
           hide={!complexVisible.volume}
         />

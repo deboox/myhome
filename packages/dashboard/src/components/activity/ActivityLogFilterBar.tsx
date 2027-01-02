@@ -3,6 +3,7 @@ import { Search, Calendar, X, SlidersHorizontal } from "lucide-react";
 import { formatActivityType } from "./activityUtils";
 import { useBreakpoint } from "../../useBreakpoint";
 import { BottomSheet, Button } from "../ui";
+import { formatCount } from "../../lib/format";
 
 interface ActivityLogFilterBarProps {
   filterUser: string;
@@ -99,7 +100,7 @@ export function ActivityLogFilterBar({
           <div className="flex items-center gap-2 min-w-0">
             <Calendar size={15} className="shrink-0" />
             <span>
-              <b>{filterDate}</b> 일자의 활동 로그만 필터링되어 표시 중입니다. (총 <b>{total}</b>건)
+              <b>{filterDate}</b> 일자의 활동 로그만 필터링되어 표시 중입니다. (총 <b>{formatCount(total)}</b>건)
             </span>
           </div>
           <button
@@ -142,7 +143,7 @@ export function ActivityLogFilterBar({
             <span>상세 필터</span>
             {activeFilterCount > 0 && (
               <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-white text-[10px] font-black">
-                {activeFilterCount}
+                {formatCount(activeFilterCount)}
               </span>
             )}
           </button>

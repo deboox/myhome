@@ -24,6 +24,7 @@ import {
   type SheetSnap,
 } from "./mapLayout.js";
 import type { RegionMapComplexItem } from "@myhome/shared";
+import { formatCount } from "../../lib/format.js";
 
 const LIST_WIDTH_STORAGE_KEY = "myhome-map-list-width";
 
@@ -332,7 +333,7 @@ export function RegionMapPage({ onSelectComplex, onNavigateToRules }: RegionMapP
         }}
         className="pointer-events-auto px-3.5 py-2 rounded-full bg-primary text-white text-xs font-bold shadow-lg cursor-pointer"
       >
-        이 영역 단지만 보기 ({boundsCount}개)
+        이 영역 단지만 보기 ({formatCount(boundsCount)}개)
       </button>
     ) : appliedBounds ? (
       <button
@@ -344,7 +345,7 @@ export function RegionMapPage({ onSelectComplex, onNavigateToRules }: RegionMapP
         }}
         className="pointer-events-auto inline-flex items-center gap-1 px-3.5 py-2 rounded-full bg-slate-900/90 text-white text-xs font-bold shadow-lg cursor-pointer"
       >
-        영역 필터 {boundsFilteredComplexes.length}개
+        영역 필터 {formatCount(boundsFilteredComplexes.length)}개
         <X size={12} />
       </button>
     ) : null;
@@ -400,7 +401,7 @@ export function RegionMapPage({ onSelectComplex, onNavigateToRules }: RegionMapP
         </div>
         {selectedRegionSummary && (
           <span className="text-[10px] sm:text-[11px] text-neutral font-mono tabular-nums shrink-0 hidden md:inline">
-            {selectedRegionSummary.transactionCount.toLocaleString("ko-KR")}건
+            {formatCount(selectedRegionSummary.transactionCount)}건
           </span>
         )}
       </div>
@@ -476,7 +477,7 @@ export function RegionMapPage({ onSelectComplex, onNavigateToRules }: RegionMapP
                 {sheetSnap === "peek" && !selectedComplex && (
                   <div className="flex items-center justify-between px-4 pt-1.5 pb-1">
                     <span className="text-xs font-bold text-strong tabular-nums">
-                      {boundsFilteredComplexes.length.toLocaleString("ko-KR")}개 단지
+                      {formatCount(boundsFilteredComplexes.length)}개 단지
                     </span>
                     <button
                       type="button"

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { Loader2, ChevronDown } from "lucide-react";
-import { classNames } from "../../lib/format";
+import { classNames, formatCount } from "../../lib/format";
 import { useLocale } from "../../lib/i18n";
 
 export interface ScrollSentinelProps {
@@ -59,8 +59,8 @@ export function ScrollSentinel({
   const countText =
     loadedCount !== undefined && totalCount !== undefined
       ? t.showingCount
-          .replace("{loaded}", loadedCount.toLocaleString("ko-KR"))
-          .replace("{total}", totalCount.toLocaleString("ko-KR"))
+          .replace("{loaded}", formatCount(loadedCount))
+          .replace("{total}", formatCount(totalCount))
       : null;
 
   return (
@@ -89,7 +89,7 @@ export function ScrollSentinel({
       ) : (
         <p className="text-xs text-assistive tabular-nums">
           {t.allLoaded}
-          {totalCount !== undefined && ` (${totalCount.toLocaleString("ko-KR")})`}
+          {totalCount !== undefined && ` (${formatCount(totalCount)})`}
         </p>
       )}
     </div>
