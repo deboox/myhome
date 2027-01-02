@@ -9,3 +9,5 @@ tmp
 packages/dashboard/dist
 packages/shared/dist
 packages/collector/dist
+.env
+.env.*
