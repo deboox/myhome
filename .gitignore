@@ -29,3 +29,5 @@ test_*.db*
 # Central LLM-Wiki Link
 .wiki/
 
+# Graphify code-structure graph (generated locally, regenerate as needed)
+graphify-out/
